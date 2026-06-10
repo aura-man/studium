@@ -1,0 +1,2074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#04080f"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="description" content="Studium — The AI study tool that actually teaches you. Beats Turbo Learn, Knowt, and Gauth."/>
+<title>Studium — Study Smarter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<!-- RevenueCat Web SDK — replace with your key at app.revenuecat.com -->
+<!-- <script src="https://cdn.revenuecat.com/purchases-js/latest/purchases.js"></script> -->
+
+<style>
+:root {
+  --abyss:#03060d; --deep:#060b18; --void:#0a1020; --navy:#0d1830;
+  --midnight:#111e3a; --dusk:#162544; --slate:#1e3260; --steel:#27407a;
+  --cobalt:#1a42cc; --azure:#2962f0; --sky:#4080ff; --ice:#6ba3ff;
+  --frost:#a8caff; --mist:#d6e8ff;
+  --gold:#c8922a; --gold2:#e8b84b; --gold3:#fcd97a;
+  --jade:#157a58; --jade2:#1eaf7a; --jade3:#38d49a;
+  --rose:#a83040; --rose2:#e04455; --rose3:#ff6677;
+  --violet:#5533aa; --violet2:#7755ee; --violet3:#aa88ff;
+  --amber:#b86010; --amber2:#e07820; --amber3:#f5a030;
+  --t0:#eef3ff; --t1:#bfcfee; --t2:#7a90bb; --t3:#3d5080; --t4:#1e2f50;
+  --gaz:0 0 30px rgba(41,98,240,.22); --gag:0 0 25px rgba(30,175,122,.18); --gao:0 0 25px rgba(200,146,42,.2);
+  --r1:8px; --r2:14px; --r3:20px; --r4:28px;
+  --ease:cubic-bezier(.25,.46,.45,.94);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Instrument Sans',sans-serif;background:var(--abyss);color:var(--t0);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--slate);border-radius:4px}
+
+/* ── STAR BG ── */
+.star-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.star-bg::before{content:'';position:absolute;inset:0;background-image:
+  radial-gradient(1px 1px at 12% 18%,rgba(170,200,255,.7) 0%,transparent 100%),
+  radial-gradient(1px 1px at 38% 55%,rgba(170,200,255,.5) 0%,transparent 100%),
+  radial-gradient(1.5px 1.5px at 65% 12%,rgba(170,200,255,.6) 0%,transparent 100%),
+  radial-gradient(1px 1px at 82% 68%,rgba(170,200,255,.4) 0%,transparent 100%),
+  radial-gradient(1px 1px at 50% 38%,rgba(170,200,255,.5) 0%,transparent 100%),
+  radial-gradient(1.5px 1.5px at 22% 78%,rgba(170,200,255,.6) 0%,transparent 100%),
+  radial-gradient(1px 1px at 92% 28%,rgba(170,200,255,.4) 0%,transparent 100%),
+  radial-gradient(1px 1px at 8% 50%,rgba(170,200,255,.5) 0%,transparent 100%),
+  radial-gradient(1px 1px at 58% 82%,rgba(170,200,255,.4) 0%,transparent 100%),
+  radial-gradient(1.5px 1.5px at 32% 8%,rgba(170,200,255,.7) 0%,transparent 100%),
+  radial-gradient(1px 1px at 75% 45%,rgba(170,200,255,.35) 0%,transparent 100%),
+  radial-gradient(1px 1px at 45% 92%,rgba(170,200,255,.4) 0%,transparent 100%)}
+.star-bg::after{content:'';position:absolute;inset:0;background:
+  radial-gradient(ellipse 900px 700px at 15% 0%,rgba(10,20,60,.9) 0%,transparent 70%),
+  radial-gradient(ellipse 600px 400px at 85% 100%,rgba(41,98,240,.1) 0%,transparent 70%),
+  radial-gradient(ellipse 500px 300px at 50% 50%,rgba(41,98,240,.04) 0%,transparent 70%)}
+
+/* ── GLASS ── */
+.glass{background:rgba(10,16,32,.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(107,163,255,.1)}
+
+/* ── LANDING ── */
+#landing{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+.land-nav{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 3rem;border-bottom:1px solid rgba(107,163,255,.07);background:rgba(3,6,13,.85);backdrop-filter:blur(20px);position:sticky;top:0;z-index:100}
+.land-logo{font-family:'Syne',sans-serif;font-size:1.7rem;font-weight:800;color:var(--t0);letter-spacing:-1px;cursor:pointer}
+.land-logo span{color:var(--azure)}
+.land-nav-r{display:flex;gap:.75rem;align-items:center}
+
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7rem 2rem 3rem;text-align:center;position:relative}
+.hero-glow{position:absolute;width:800px;height:600px;background:radial-gradient(ellipse,rgba(41,98,240,.11) 0%,transparent 70%);top:45%;left:50%;transform:translate(-50%,-55%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(41,98,240,.1);border:1px solid rgba(41,98,240,.28);color:var(--ice);font-size:.78rem;font-weight:500;padding:.4rem 1.1rem;border-radius:50px;margin-bottom:2.5rem;letter-spacing:.3px}
+.hero-badge .hb-dot{width:6px;height:6px;border-radius:50%;background:var(--azure);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+.hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.8rem,7.5vw,6.2rem);line-height:1.02;letter-spacing:-2px;color:var(--t0);margin-bottom:1.5rem;max-width:760px;position:relative}
+.hero h1 .hi{color:var(--azure)}
+.hero h1 .hi2{font-style:italic;color:var(--gold2)}
+.hero-sub{font-size:1.1rem;color:var(--t2);max-width:500px;line-height:1.8;margin-bottom:3rem;position:relative}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;position:relative;margin-bottom:3rem}
+
+/* Compare bar */
+.compare-strip{display:flex;justify-content:center;gap:0;flex-wrap:wrap;margin:0 auto 4rem;max-width:720px;padding:0 2rem}
+.compare-item{flex:1;min-width:160px;padding:1rem 1.25rem;border:1px solid rgba(107,163,255,.08);text-align:center}
+.compare-item:first-child{border-radius:var(--r2) 0 0 var(--r2)}
+.compare-item:last-child{border-radius:0 var(--r2) var(--r2) 0}
+.compare-item + .compare-item{border-left:none}
+.compare-item.ours{background:rgba(41,98,240,.08);border-color:rgba(41,98,240,.25)}
+.compare-app{font-size:.72rem;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.35rem;font-weight:600}
+.compare-app.ours-lbl{color:var(--azure)}
+.compare-score{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800}
+.compare-score.ours-score{color:var(--azure)}
+.compare-label{font-size:.72rem;color:var(--t4);margin-top:.2rem}
+
+/* Feature grid */
+.feat-section{padding:1rem 3rem 5rem;max-width:1160px;margin:0 auto;width:100%}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.feat-card{background:rgba(10,16,32,.75);border:1px solid rgba(107,163,255,.08);border-radius:var(--r3);padding:1.75rem;backdrop-filter:blur(10px);transition:border-color .2s,transform .2s}
+.feat-card:hover{border-color:rgba(107,163,255,.22);transform:translateY(-3px)}
+.feat-icon-w{width:44px;height:44px;border-radius:var(--r2);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:1.1rem}
+.fi-b{background:rgba(41,98,240,.15)} .fi-g{background:rgba(21,122,88,.15)} .fi-o{background:rgba(200,146,42,.15)}
+.fi-r{background:rgba(168,48,64,.15)} .fi-v{background:rgba(85,51,170,.15)} .fi-i{background:rgba(107,163,255,.12)}
+.feat-card h3{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:.45rem;color:var(--t0)}
+.feat-card p{font-size:.83rem;color:var(--t2);line-height:1.65}
+
+/* ── BUTTONS ── */
+.btn-primary{background:var(--azure);border:none;color:#fff;padding:.8rem 2.2rem;border-radius:50px;cursor:pointer;font-family:'Instrument Sans';font-size:.9rem;font-weight:600;transition:all .2s var(--ease);box-shadow:var(--gaz)}
+.btn-primary:hover{background:var(--sky);transform:translateY(-2px);box-shadow:0 10px 40px rgba(41,98,240,.4)}
+.btn-secondary{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);color:var(--t1);padding:.8rem 2.2rem;border-radius:50px;cursor:pointer;font-family:'Instrument Sans';font-size:.9rem;font-weight:500;transition:all .2s}
+.btn-secondary:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3)}
+
+/* ── APP SHELL ── */
+#app{display:none;flex-direction:column;min-height:100vh;position:relative;z-index:1}
+.app-nav{display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:56px;background:rgba(3,6,13,.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(107,163,255,.09);position:sticky;top:0;z-index:200}
+.nav-l{display:flex;align-items:center;gap:1.5rem}
+.app-logo{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:var(--t0);cursor:pointer;letter-spacing:-.5px}
+.app-logo span{color:var(--azure)}
+.nav-tabs{display:flex;gap:.2rem}
+.nav-tab{padding:.35rem .9rem;border-radius:var(--r1);font-size:.8rem;color:var(--t3);cursor:pointer;transition:all .15s;border:none;background:none;font-family:'Instrument Sans';font-weight:500}
+.nav-tab:hover{color:var(--t1);background:rgba(107,163,255,.07)}
+.nav-tab.active{color:var(--t0);background:rgba(41,98,240,.13)}
+.nav-r{display:flex;align-items:center;gap:.875rem}
+
+/* XP widget */
+.xp-widget{display:flex;align-items:center;gap:.6rem;background:rgba(85,51,170,.12);border:1px solid rgba(119,85,238,.22);border-radius:50px;padding:.3rem .9rem .3rem .65rem;cursor:pointer;transition:all .15s}
+.xp-widget:hover{background:rgba(85,51,170,.22)}
+.xp-val{font-size:.8rem;font-weight:600;color:var(--violet3)}
+.xp-mini-bar{width:55px;height:4px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
+.xp-mini-fill{height:100%;background:linear-gradient(90deg,var(--violet),var(--violet2));border-radius:2px;transition:width .6s var(--ease)}
+.pro-btn{background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;color:#080d1a;font-size:.75rem;font-weight:700;padding:.3rem .9rem;border-radius:50px;cursor:pointer;font-family:'Instrument Sans';transition:all .2s}
+.pro-btn:hover{transform:translateY(-1px);box-shadow:var(--gao)}
+.pro-btn.active-pro{background:linear-gradient(135deg,var(--jade2),var(--jade3));color:#fff}
+.avatar-wrap{position:relative}
+.avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--cobalt),var(--azure));display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;cursor:pointer;color:#fff;border:1.5px solid rgba(107,163,255,.35)}
+.avatar-menu{position:absolute;top:calc(100% + 8px);right:0;background:rgba(6,11,22,.98);border:1px solid rgba(107,163,255,.15);border-radius:var(--r2);padding:.5rem;min-width:185px;z-index:300;box-shadow:0 20px 50px rgba(0,0,0,.6);display:none}
+.avatar-menu.open{display:block;animation:fadeUp .15s var(--ease)}
+.avatar-menu-hd{padding:.6rem .75rem .75rem;border-bottom:1px solid rgba(107,163,255,.08);margin-bottom:.4rem}
+.av-name{font-weight:600;font-size:.88rem;color:var(--t0)}
+.av-email{font-size:.74rem;color:var(--t4);margin-top:.15rem}
+.av-xp{font-size:.72rem;color:var(--violet3);margin-top:.2rem}
+.av-item{display:flex;align-items:center;gap:.6rem;padding:.48rem .75rem;border-radius:var(--r1);font-size:.82rem;color:var(--t2);cursor:pointer;transition:all .12s;border:none;background:none;font-family:'Instrument Sans';width:100%;text-align:left}
+.av-item:hover{background:rgba(107,163,255,.08);color:var(--t0)}
+.av-item.danger{color:var(--rose2)}
+.av-item.danger:hover{background:rgba(224,68,85,.08)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── MAIN ── */
+.main{flex:1;padding:2rem;max-width:1160px;margin:0 auto;width:100%}
+.page{display:none}
+.page.active{display:block;animation:fadeUp .22s var(--ease)}
+.page-head{margin-bottom:1.75rem}
+.page-head h2{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:700;color:var(--t0);margin-bottom:.3rem}
+.page-head p{font-size:.84rem;color:var(--t3)}
+.slabel{font-size:.69rem;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--t4);margin-bottom:.7rem}
+
+/* ── CARDS ── */
+.card{background:rgba(10,16,32,.82);border:1px solid rgba(107,163,255,.09);border-radius:var(--r3);backdrop-filter:blur(10px)}
+.card-p{padding:1.5rem}
+.card-sm{background:rgba(13,24,48,.7);border:1px solid rgba(107,163,255,.08);border-radius:var(--r2)}
+
+/* ── FORM ── */
+.field{margin-bottom:1rem}
+.field label{font-size:.78rem;color:var(--t3);display:block;margin-bottom:.35rem;font-weight:500}
+input[type=text],input[type=date],input[type=number],input[type=email],select,textarea{background:rgba(6,11,22,.85);border:1px solid rgba(107,163,255,.13);border-radius:var(--r1);color:var(--t0);font-family:'Instrument Sans';font-size:.85rem;padding:.62rem .9rem;width:100%;transition:border-color .15s,box-shadow .15s;outline:none}
+input:focus,select:focus,textarea:focus{border-color:rgba(41,98,240,.55);box-shadow:0 0 0 3px rgba(41,98,240,.09)}
+select option{background:var(--void)}
+textarea{resize:vertical;min-height:90px;line-height:1.65}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem}
+
+/* ── GENERIC BTNS ── */
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem 1rem;border-radius:var(--r1);font-size:.82rem;cursor:pointer;font-family:'Instrument Sans';font-weight:500;border:1px solid rgba(107,163,255,.15);background:rgba(107,163,255,.06);color:var(--t1);transition:all .15s}
+.btn:hover{background:rgba(107,163,255,.12);border-color:rgba(107,163,255,.3);color:var(--t0)}
+.btn:disabled{opacity:.4;cursor:not-allowed;pointer-events:none}
+.btn.prim{background:var(--azure);border-color:var(--azure);color:#fff}
+.btn.prim:hover{background:var(--sky);border-color:var(--sky)}
+.btn.succ{background:rgba(21,122,88,.2);border-color:var(--jade);color:var(--jade2)}
+.btn.succ:hover{background:rgba(21,122,88,.32)}
+.btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;color:#080d1a;font-weight:700}
+.btn.gold:hover{transform:translateY(-1px);box-shadow:var(--gao)}
+.btn.danger{background:rgba(168,48,64,.15);border-color:var(--rose);color:var(--rose2)}
+.btn.full{width:100%;justify-content:center}
+.btn.lg{padding:.72rem 1.6rem;font-size:.9rem}
+
+/* ── UPLOAD ZONE ── */
+.upload-zone{border:1.5px dashed rgba(107,163,255,.22);border-radius:var(--r3);padding:2.5rem;text-align:center;cursor:pointer;transition:all .2s;background:rgba(6,11,22,.4)}
+.upload-zone:hover,.upload-zone.over{border-color:var(--azure);background:rgba(41,98,240,.05)}
+.upload-zone.done{border-color:var(--jade2);border-style:solid;background:rgba(21,122,88,.05)}
+.uz-icon{font-size:2.2rem;margin-bottom:.75rem;opacity:.75}
+.uz-title{font-size:.9rem;color:var(--t1);font-weight:500;margin-bottom:.3rem}
+.uz-sub{font-size:.76rem;color:var(--t3)}
+
+/* ── AI BUBBLE ── */
+.ai-bubble{background:rgba(41,98,240,.05);border:1px solid rgba(41,98,240,.15);border-radius:var(--r2);padding:1.25rem;margin-bottom:1rem}
+.ai-lbl{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--azure);margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem}
+.ai-dot{width:6px;height:6px;border-radius:50%;background:var(--azure);animation:pulse 2s infinite}
+.ai-bubble p{font-size:.87rem;line-height:1.78;color:var(--t1)}
+.ai-bubble strong{color:var(--t0);font-weight:600}
+.ai-bubble a{color:var(--azure);text-decoration:none}
+.ai-bubble a:hover{text-decoration:underline}
+
+/* ── LOADING ── */
+.spinner{display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,.1);border-top-color:var(--azure);border-radius:50%;animation:spin .65s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ai-thinking{display:flex;align-items:center;gap:.6rem;color:var(--t3);font-size:.84rem;padding:1rem 0}
+
+/* ── STEPS ── */
+.steps-stack{display:flex;flex-direction:column;gap:.85rem}
+.step-item{background:rgba(13,24,48,.72);border:1px solid rgba(107,163,255,.08);border-radius:var(--r2);padding:1.1rem;transition:border-color .2s}
+.step-item.s-active{border-color:rgba(41,98,240,.42);background:rgba(41,98,240,.04)}
+.step-item.s-done{border-color:rgba(21,122,88,.32);opacity:.82}
+.step-item.s-locked{opacity:.28;pointer-events:none}
+.step-head{display:flex;align-items:center;gap:.75rem;margin-bottom:.55rem}
+.step-num{width:26px;height:26px;border-radius:50%;background:var(--slate);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:600;flex-shrink:0;color:var(--t2)}
+.step-item.s-active .step-num{background:var(--azure);color:#fff}
+.step-item.s-done .step-num{background:var(--jade);color:#fff}
+.step-title-t{font-size:.9rem;font-weight:600;color:var(--t0)}
+.step-body{font-size:.83rem;color:var(--t2);line-height:1.68;margin-bottom:.75rem}
+.step-row{display:flex;gap:.5rem}
+.step-inp{flex:1;background:rgba(6,11,22,.7);border:1px solid rgba(107,163,255,.13);border-radius:var(--r1);color:var(--t0);font-family:'Instrument Sans';font-size:.83rem;padding:.52rem .8rem;outline:none;transition:border-color .15s}
+.step-inp:focus{border-color:rgba(41,98,240,.55)}
+.step-fb{margin-top:.6rem;padding:.55rem .8rem;border-radius:var(--r1);font-size:.81rem;line-height:1.5}
+.step-fb.ok{background:rgba(21,122,88,.1);border:1px solid rgba(21,122,88,.25);color:var(--jade2)}
+.step-fb.err{background:rgba(168,48,64,.1);border:1px solid rgba(168,48,64,.25);color:var(--rose2)}
+.step-fb.hint{background:rgba(200,146,42,.08);border:1px solid rgba(200,146,42,.22);color:var(--gold2)}
+
+/* ── QUIZ ── */
+.qwrap{max-width:720px}
+.q-prog{height:3px;background:rgba(255,255,255,.06);border-radius:2px;margin-bottom:1.5rem;overflow:hidden}
+.q-prog-fill{height:100%;background:linear-gradient(90deg,var(--azure),var(--ice));border-radius:2px;transition:width .4s var(--ease)}
+.q-text{font-family:'Syne',sans-serif;font-size:1.28rem;font-weight:600;line-height:1.45;margin-bottom:1.4rem;color:var(--t0)}
+.q-opts{display:flex;flex-direction:column;gap:.6rem}
+.q-opt{padding:.9rem 1.1rem;border-radius:var(--r2);border:1px solid rgba(107,163,255,.1);cursor:pointer;font-size:.87rem;line-height:1.45;transition:all .15s;background:rgba(13,24,48,.5);text-align:left;font-family:'Instrument Sans';color:var(--t1);display:flex;align-items:flex-start;gap:.75rem}
+.q-opt:hover:not(:disabled){border-color:rgba(41,98,240,.38);background:rgba(41,98,240,.07);color:var(--t0)}
+.q-opt.correct{border-color:var(--jade);background:rgba(21,122,88,.1);color:var(--jade3)}
+.q-opt.wrong{border-color:var(--rose);background:rgba(168,48,64,.1);color:var(--rose2)}
+.q-opt:disabled{cursor:default}
+.opt-ltr{width:22px;height:22px;border-radius:5px;background:var(--navy);display:flex;align-items:center;justify-content:center;font-size:.71rem;font-weight:700;flex-shrink:0;margin-top:1px;color:var(--t2)}
+.q-expl{margin-top:1rem;padding:1rem 1.1rem;border-radius:var(--r2);background:rgba(6,11,22,.5);border:1px solid rgba(107,163,255,.1);font-size:.84rem;line-height:1.72;color:var(--t2)}
+
+/* ── MOCK EXAM ── */
+.exam-banner{background:linear-gradient(135deg,rgba(168,48,64,.15),rgba(85,51,170,.15));border:1px solid rgba(224,68,85,.25);border-radius:var(--r2);padding:1.25rem 1.5rem;margin-bottom:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.exam-banner h3{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--t0);margin-bottom:.2rem}
+.exam-banner p{font-size:.82rem;color:var(--t2)}
+.exam-timer{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--rose2);font-variant-numeric:tabular-nums}
+.exam-meta{display:flex;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.exam-meta-item{font-size:.8rem;color:var(--t3)}
+.exam-meta-item strong{color:var(--t1);font-weight:600;display:block;margin-bottom:.1rem}
+
+/* ── FLASHCARDS ── */
+.fc-scene{perspective:1200px;height:240px;cursor:pointer}
+.fc-card{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .55s var(--ease)}
+.fc-card.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;border-radius:var(--r3);text-align:center}
+.fc-front{background:rgba(10,16,32,.92);border:1px solid rgba(107,163,255,.1)}
+.fc-back{background:rgba(8,26,64,.92);border:1px solid rgba(41,98,240,.22);transform:rotateY(180deg)}
+.fc-lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.6px;color:var(--t4);margin-bottom:.75rem}
+.fc-term{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;color:var(--t0)}
+.fc-def{font-size:.87rem;line-height:1.72;color:var(--t1)}
+.fc-btns{display:flex;justify-content:center;gap:.75rem;margin-top:1.25rem}
+
+/* ── PODCAST ── */
+.pod-waveform{display:flex;align-items:center;gap:2px;height:52px;overflow:hidden;margin:1.5rem 0}
+.pod-bar{flex:1;border-radius:2px;background:rgba(107,163,255,.14);animation:wv 1.5s ease-in-out infinite}
+.pod-bar.active{background:var(--azure)}
+@keyframes wv{0%,100%{transform:scaleY(.32);opacity:.35}50%{transform:scaleY(1);opacity:1}}
+.pod-controls{display:flex;align-items:center;gap:1rem}
+.pod-play-btn{width:48px;height:48px;border-radius:50%;background:var(--azure);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.2rem;transition:all .15s;box-shadow:var(--gaz);flex-shrink:0}
+.pod-play-btn:hover{background:var(--sky);transform:scale(1.05)}
+.pod-scrub{flex:1;-webkit-appearance:none;height:4px;border-radius:2px;background:rgba(255,255,255,.08);cursor:pointer;border:none}
+.pod-scrub::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;cursor:pointer}
+.pod-time{font-size:.76rem;color:var(--t4);min-width:70px;text-align:right}
+
+/* ── DASHBOARD ── */
+.dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem}
+.stat-tile{background:rgba(10,16,32,.82);border:1px solid rgba(107,163,255,.09);border-radius:var(--r2);padding:1.1rem}
+.st-lbl{font-size:.69rem;text-transform:uppercase;letter-spacing:.6px;color:var(--t4);margin-bottom:.35rem;font-weight:600}
+.st-val{font-family:'Syne',sans-serif;font-size:2.1rem;font-weight:700;line-height:1}
+.st-sub{font-size:.74rem;color:var(--t4);margin-top:.3rem}
+.hw-item{background:rgba(10,16,32,.82);border:1px solid rgba(107,163,255,.08);border-radius:var(--r2);padding:.9rem 1.1rem;display:flex;align-items:center;gap:.9rem;transition:border-color .15s}
+.hw-item:hover{border-color:rgba(107,163,255,.2)}
+.hw-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.hd-red{background:var(--rose2);box-shadow:0 0 6px rgba(224,68,85,.4)}
+.hd-yellow{background:var(--gold2);box-shadow:0 0 6px rgba(232,184,75,.35)}
+.hd-green{background:var(--jade2);box-shadow:0 0 6px rgba(30,175,122,.35)}
+.hw-info{flex:1}
+.hw-title{font-size:.88rem;font-weight:600;color:var(--t0)}
+.hw-meta{font-size:.75rem;color:var(--t3);margin-top:.12rem}
+.hw-acts{display:flex;gap:.4rem;flex-shrink:0}
+
+/* ── STUDY TOOLBAR ── */
+.tool-bar{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.tbtn{padding:.4rem 1rem;border-radius:50px;font-size:.79rem;cursor:pointer;border:1px solid rgba(107,163,255,.1);background:none;color:var(--t3);font-family:'Instrument Sans';font-weight:500;transition:all .15s}
+.tbtn:hover{color:var(--t1);border-color:rgba(107,163,255,.3)}
+.tbtn.on{background:rgba(41,98,240,.13);border-color:rgba(41,98,240,.38);color:var(--ice)}
+.pro-pip{font-size:.6rem;background:rgba(200,146,42,.2);color:var(--gold2);padding:.07rem .35rem;border-radius:3px;margin-left:4px;vertical-align:middle;font-weight:600}
+
+/* ── SCHEDULER ── */
+.sched-grid{display:grid;grid-template-columns:270px 1fr;gap:1.75rem}
+.class-row{background:rgba(13,24,48,.72);border:1px solid rgba(107,163,255,.08);border-radius:var(--r2);padding:.88rem 1rem;cursor:pointer;transition:all .15s}
+.class-row:hover,.class-row.sel{border-color:rgba(41,98,240,.38);background:rgba(41,98,240,.05)}
+.class-row .cr-name{font-size:.87rem;font-weight:600;color:var(--t0)}
+.class-row .cr-meta{font-size:.73rem;color:var(--t3);margin-top:.15rem;display:flex;align-items:center;gap:.5rem}
+.gchip{font-size:.67rem;font-weight:600;padding:.1rem .4rem;border-radius:4px}
+.gA{background:rgba(21,122,88,.2);color:var(--jade3)} .gB{background:rgba(41,98,240,.2);color:var(--ice)} .gC{background:rgba(200,146,42,.2);color:var(--gold2)} .gD{background:rgba(168,48,64,.2);color:var(--rose2)}
+.rigor-rail{height:2px;border-radius:1px;background:rgba(255,255,255,.06);margin-top:.5rem;overflow:hidden}
+.rigor-bar{height:100%;border-radius:1px}
+.week-wrap{overflow-x:auto}
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);min-width:520px;border:1px solid rgba(107,163,255,.08);border-radius:var(--r3);overflow:hidden}
+.week-head{padding:.6rem;text-align:center;font-size:.7rem;text-transform:uppercase;letter-spacing:.5px;color:var(--t4);background:rgba(13,24,48,.85);border-bottom:1px solid rgba(107,163,255,.07)}
+.week-head.today{color:var(--azure)}
+.day-col{border-right:1px solid rgba(107,163,255,.05);padding:.45rem;min-height:180px;display:flex;flex-direction:column;gap:.28rem;background:rgba(6,11,22,.5)}
+.day-col:last-child{border-right:none}
+.day-col.today{background:rgba(41,98,240,.03)}
+.sblock{border-radius:4px;padding:.28rem .42rem;font-size:.67rem;line-height:1.35;cursor:pointer}
+.sb-study{background:rgba(85,51,170,.18);color:#b8a0ff;border-left:2px solid var(--violet)}
+.sb-hw{background:rgba(200,146,42,.15);color:var(--gold2);border-left:2px solid var(--gold)}
+.sb-test{background:rgba(168,48,64,.18);color:var(--rose2);border-left:2px solid var(--rose)}
+.sb-quiz{background:rgba(41,98,240,.15);color:var(--ice);border-left:2px solid var(--azure)}
+
+/* ── LIBRARY ── */
+.lib-top{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:1.25rem}
+.filt-btn{padding:.35rem .9rem;border-radius:50px;font-size:.78rem;cursor:pointer;border:1px solid rgba(107,163,255,.12);background:none;color:var(--t3);font-family:'Instrument Sans';font-weight:500;transition:all .15s}
+.filt-btn:hover{color:var(--t1);border-color:rgba(107,163,255,.3)}
+.filt-btn.on{background:rgba(41,98,240,.12);border-color:var(--azure);color:var(--ice)}
+.lib-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.lib-card{background:rgba(10,16,32,.82);border:1px solid rgba(107,163,255,.08);border-radius:var(--r2);padding:1.25rem;cursor:pointer;transition:all .2s}
+.lib-card:hover{border-color:rgba(107,163,255,.22);transform:translateY(-2px)}
+.lib-card.locked{opacity:.65}
+.lib-lv{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.5rem;display:flex;align-items:center;justify-content:space-between}
+.lv-ap{color:var(--rose2)} .lv-hon{color:var(--ice)} .lv-std{color:var(--jade2)} .lv-col{color:var(--gold2)}
+.lib-card h3{font-family:'Syne',sans-serif;font-size:.98rem;font-weight:700;margin-bottom:.4rem;color:var(--t0)}
+.lib-desc{font-size:.77rem;color:var(--t3);line-height:1.52;margin-bottom:.85rem}
+.uchips{display:flex;gap:.3rem;flex-wrap:wrap}
+.uchip{font-size:.67rem;padding:.13rem .45rem;border-radius:4px;background:rgba(107,163,255,.08);color:var(--t3)}
+.mock-badge{font-size:.65rem;background:rgba(168,48,64,.18);color:var(--rose2);padding:.1rem .45rem;border-radius:4px;border:1px solid rgba(168,48,64,.25);font-weight:600;margin-left:.4rem}
+
+/* ── GRADES ── */
+.grades-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.gcls-card{background:rgba(10,16,32,.82);border:1px solid rgba(107,163,255,.09);border-radius:var(--r3);padding:1.25rem}
+.gcls-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.gcls-name{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700}
+.gcls-letter{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700}
+.gtbl{width:100%;border-collapse:collapse}
+.gtbl th{text-align:left;padding:.5rem .55rem;font-size:.68rem;text-transform:uppercase;letter-spacing:.5px;color:var(--t4);border-bottom:1px solid rgba(107,163,255,.06);font-weight:600}
+.gtbl td{padding:.65rem .55rem;font-size:.81rem;border-bottom:1px solid rgba(107,163,255,.04);color:var(--t1)}
+.urg-rail{height:4px;border-radius:2px;background:rgba(255,255,255,.06);width:80px;overflow:hidden}
+.urg-bar{height:100%;border-radius:2px}
+.ub-h{background:var(--rose2)} .ub-m{background:var(--gold2)} .ub-l{background:var(--jade2)}
+.alert-box{padding:.75rem 1rem;border-radius:var(--r1);font-size:.81rem;line-height:1.55;margin-top:.85rem}
+.ab-warn{background:rgba(168,48,64,.1);border:1px solid rgba(168,48,64,.22);color:var(--rose2)}
+.ab-good{background:rgba(21,122,88,.1);border:1px solid rgba(21,122,88,.22);color:var(--jade2)}
+.ab-info{background:rgba(41,98,240,.08);border:1px solid rgba(41,98,240,.2);color:var(--ice)}
+
+/* ── MODALS ── */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:500;opacity:0;pointer-events:none;transition:opacity .2s}
+.modal-bg.open{opacity:1;pointer-events:all}
+.modal-box{background:rgba(8,13,26,.98);border:1px solid rgba(107,163,255,.16);border-radius:var(--r4);padding:2.5rem;max-width:500px;width:92%;transform:translateY(12px);transition:transform .25s var(--ease);box-shadow:0 50px 100px rgba(0,0,0,.65),0 0 70px rgba(41,98,240,.08)}
+.modal-bg.open .modal-box{transform:translateY(0)}
+
+/* ── AUTH MODAL ── */
+.auth-modal-box{background:rgba(5,9,18,.98);border:1px solid rgba(107,163,255,.18);border-radius:var(--r4);padding:2.75rem;max-width:420px;width:92%;transform:translateY(14px);transition:transform .28s var(--ease);box-shadow:0 50px 100px rgba(0,0,0,.7),0 0 80px rgba(41,98,240,.08);position:relative}
+.modal-bg.open .auth-modal-box{transform:translateY(0)}
+.auth-logo{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;color:var(--t0);text-align:center;margin-bottom:.3rem;letter-spacing:-.5px}
+.auth-logo span{color:var(--azure)}
+.auth-tagline{text-align:center;font-size:.81rem;color:var(--t3);margin-bottom:2rem}
+.auth-tabs{display:flex;background:rgba(255,255,255,.04);border-radius:var(--r2);padding:4px;gap:4px;margin-bottom:1.75rem}
+.auth-tab{flex:1;padding:.5rem;border-radius:10px;border:none;background:none;color:var(--t3);font-family:'Instrument Sans';font-size:.85rem;font-weight:500;cursor:pointer;transition:all .18s}
+.auth-tab.active{background:rgba(41,98,240,.18);color:var(--ice);box-shadow:0 0 0 1px rgba(41,98,240,.28)}
+.auth-form{display:flex;flex-direction:column;gap:.85rem}
+.auth-field{display:flex;flex-direction:column;gap:.35rem}
+.auth-field label{font-size:.78rem;color:var(--t3);font-weight:500}
+.auth-input{background:rgba(255,255,255,.04);border:1px solid rgba(107,163,255,.15);border-radius:var(--r2);color:var(--t0);font-family:'Instrument Sans';font-size:.9rem;padding:.72rem 1rem;width:100%;outline:none;transition:border-color .15s,box-shadow .15s}
+.auth-input:focus{border-color:rgba(41,98,240,.58);box-shadow:0 0 0 3px rgba(41,98,240,.1)}
+.auth-input::placeholder{color:var(--t4)}
+.auth-submit{background:var(--azure);border:none;color:#fff;padding:.85rem;border-radius:var(--r2);cursor:pointer;font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;transition:all .2s var(--ease);margin-top:.25rem;box-shadow:var(--gaz)}
+.auth-submit:hover{background:var(--sky);transform:translateY(-1px);box-shadow:0 8px 30px rgba(41,98,240,.4)}
+.auth-submit:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.auth-divider{display:flex;align-items:center;gap:.75rem;color:var(--t4);font-size:.78rem}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:rgba(107,163,255,.1)}
+.auth-error{background:rgba(224,68,85,.1);border:1px solid rgba(224,68,85,.28);border-radius:var(--r1);padding:.6rem .85rem;font-size:.8rem;color:var(--rose2);display:none}
+.auth-error.show{display:block}
+.auth-success{background:rgba(30,175,122,.1);border:1px solid rgba(30,175,122,.28);border-radius:var(--r1);padding:.6rem .85rem;font-size:.8rem;color:var(--jade2);display:none}
+.auth-success.show{display:block}
+.pw-strength{display:flex;gap:4px;margin-top:6px}
+.pw-seg{height:3px;flex:1;border-radius:2px;background:rgba(255,255,255,.07);transition:background .3s}
+.pw-seg.weak{background:var(--rose2)} .pw-seg.fair{background:var(--gold2)} .pw-seg.strong{background:var(--jade2)}
+.pw-strength-label{font-size:.72rem;color:var(--t4);margin-top:4px}
+.auth-footer{text-align:center;margin-top:1.25rem;font-size:.78rem;color:var(--t4)}
+.auth-footer a{color:var(--azure);cursor:pointer}
+.auth-footer a:hover{text-decoration:underline}
+
+/* OTP */
+.verify-screen{display:none;flex-direction:column;align-items:center;text-align:center}
+.verify-screen.show{display:flex}
+.verify-icon{width:64px;height:64px;border-radius:50%;background:rgba(41,98,240,.12);border:1px solid rgba(41,98,240,.25);display:flex;align-items:center;justify-content:center;font-size:1.75rem;margin-bottom:1.25rem}
+.verify-title{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:700;color:var(--t0);margin-bottom:.4rem}
+.verify-sub{font-size:.83rem;color:var(--t3);line-height:1.65;margin-bottom:1.75rem}
+.verify-sub strong{color:var(--azure)}
+.otp-row{display:flex;gap:.5rem;justify-content:center;margin-bottom:1.5rem}
+.otp-input{width:48px;height:58px;text-align:center;font-size:1.5rem;font-weight:700;font-family:'Syne',sans-serif;background:rgba(255,255,255,.04);border:1.5px solid rgba(107,163,255,.22);border-radius:var(--r2);color:var(--t0);outline:none;transition:border-color .15s,box-shadow .15s;caret-color:var(--azure)}
+.otp-input:focus{border-color:var(--azure);box-shadow:0 0 0 3px rgba(41,98,240,.12)}
+.otp-input.filled{border-color:rgba(41,98,240,.42);background:rgba(41,98,240,.07)}
+.otp-input.error{border-color:var(--rose2);background:rgba(224,68,85,.07);animation:shake .35s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+.verify-resend{font-size:.8rem;color:var(--t4);margin-top:.5rem}
+.verify-resend a{color:var(--azure);cursor:pointer}
+.verify-timer{font-weight:600;color:var(--azure)}
+
+/* Avatar menu */
+.avatar-wrap{position:relative}
+
+/* ── PAYWALL ── */
+.pw-badge{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#080d1a;font-size:.72rem;font-weight:700;padding:.2rem .7rem;border-radius:50px;margin-bottom:1rem}
+.pw-plans{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.25rem}
+.pw-plan{border:1px solid rgba(107,163,255,.1);border-radius:var(--r2);padding:1.25rem}
+.pw-plan.hl{border-color:rgba(200,146,42,.38);background:rgba(200,146,42,.03)}
+.pw-plan-name{font-size:.7rem;text-transform:uppercase;letter-spacing:.5px;color:var(--t4);margin-bottom:.4rem;font-weight:600}
+.pw-price{font-family:'Syne',sans-serif;font-size:1.65rem;font-weight:700;margin-bottom:.85rem}
+.pw-price span{font-family:'Instrument Sans';font-size:.8rem;font-weight:400;color:var(--t4)}
+.pw-feats{list-style:none;display:flex;flex-direction:column;gap:.35rem}
+.pw-feats li{font-size:.78rem;color:var(--t2)}
+.pw-feats li::before{content:'✓ ';color:var(--jade2)}
+.pw-xp-note{text-align:center;font-size:.8rem;color:var(--violet3);margin-bottom:.85rem}
+.pw-xp-note strong{color:var(--violet2)}
+.pw-rate-note{background:rgba(255,255,255,.03);border-radius:var(--r1);padding:.75rem;font-size:.74rem;color:var(--t4);line-height:1.65;margin-bottom:.75rem}
+.pw-close{display:block;margin:.75rem auto 0;background:none;border:none;color:var(--t4);cursor:pointer;font-size:.81rem;font-family:'Instrument Sans'}
+.pw-close:hover{color:var(--t2)}
+/* RevenueCat injected packages */
+.rc-package{border:1px solid rgba(107,163,255,.12);border-radius:var(--r2);padding:1.1rem;cursor:pointer;transition:all .15s;margin-bottom:.75rem}
+.rc-package:hover{border-color:rgba(41,98,240,.35);background:rgba(41,98,240,.05)}
+.rc-package.best{border-color:rgba(200,146,42,.4);background:rgba(200,146,42,.04)}
+.rc-pkg-name{font-size:.78rem;font-weight:600;color:var(--t0);margin-bottom:.2rem}
+.rc-pkg-price{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;color:var(--gold2)}
+.rc-pkg-save{font-size:.72rem;color:var(--jade2);margin-top:.1rem}
+
+/* ── VERIFY DONE MODAL ── */
+/* ── LIB DETAIL MODAL ── */
+#libModal .modal-box{max-width:560px}
+.unit-list{display:flex;flex-direction:column;gap:.45rem;max-height:320px;overflow-y:auto;margin-top:.6rem}
+.unit-row{background:rgba(13,24,48,.8);border-radius:var(--r1);padding:.72rem 1rem;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:background .15s;border:1px solid rgba(107,163,255,.06)}
+.unit-row:hover{background:rgba(41,98,240,.08);border-color:rgba(41,98,240,.2)}
+.unit-row .u-name{font-size:.87rem;font-weight:500}
+.unit-row .u-meta{font-size:.72rem;color:var(--t4)}
+
+/* ── TOAST ── */
+.xp-toast{position:fixed;bottom:2rem;right:2rem;background:rgba(85,51,170,.96);color:#fff;padding:.7rem 1.3rem;border-radius:50px;font-size:.83rem;font-weight:600;z-index:600;transform:translateY(60px);opacity:0;transition:all .3s var(--ease);pointer-events:none;border:1px solid rgba(119,85,238,.45);box-shadow:0 8px 30px rgba(85,51,170,.35)}
+.xp-toast.show{transform:translateY(0);opacity:1}
+
+/* ── PROGRESS RING ── */
+.prog-ring-wrap{display:flex;align-items:center;gap:1.25rem;padding:1rem;background:rgba(13,24,48,.7);border-radius:var(--r2);border:1px solid rgba(107,163,255,.08)}
+.prog-ring-info h4{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;margin-bottom:.2rem}
+.prog-ring-info p{font-size:.78rem;color:var(--t3);line-height:1.5}
+
+/* ── STREAK DISPLAY ── */
+.streak-row{display:flex;gap:.35rem;margin-top:.75rem}
+.streak-day{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:600}
+.streak-day.done{background:rgba(41,98,240,.2);color:var(--azure);border:1px solid rgba(41,98,240,.3)}
+.streak-day.today{background:var(--azure);color:#fff}
+.streak-day.miss{background:rgba(255,255,255,.04);color:var(--t4);border:1px solid rgba(255,255,255,.06)}
+
+/* ── UTILS ── */
+.divider{height:1px;background:rgba(107,163,255,.07);margin:1.5rem 0}
+.stack{display:flex;flex-direction:column;gap:.75rem}
+.row{display:flex;align-items:center;gap:.75rem}
+.mt1{margin-top:1rem} .mt15{margin-top:1.5rem} .mt2{margin-top:2rem}
+.text-center{text-align:center} .text-muted{color:var(--t3);font-size:.82rem}
+.full{width:100%}
+
+/* ── MOBILE ── */
+@media(max-width:960px){
+  .nav-tabs{display:none}
+  .feat-grid{grid-template-columns:1fr 1fr}
+  .lib-grid{grid-template-columns:1fr 1fr}
+  .grades-grid{grid-template-columns:1fr}
+  .sched-grid{grid-template-columns:1fr}
+  .dash-stats{grid-template-columns:1fr 1fr}
+  .compare-strip{gap:.5rem}
+  .land-nav{padding:1rem 1.25rem}
+  .feat-section{padding:1rem 1.25rem 4rem}
+}
+@media(max-width:600px){
+  .feat-grid,.lib-grid{grid-template-columns:1fr}
+  .pw-plans{grid-template-columns:1fr}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .main{padding:1.25rem}
+  .dash-stats{grid-template-columns:1fr 1fr}
+}
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:rgba(3,6,13,.96);backdrop-filter:blur(20px);border-top:1px solid rgba(107,163,255,.1);padding:.5rem 0 max(.5rem,env(safe-area-inset-bottom));z-index:150;grid-template-columns:repeat(6,1fr)}
+@media(max-width:960px){.bottom-nav{display:grid}.main{padding-bottom:5rem}}
+.bnav-tab{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.4rem 0;cursor:pointer;background:none;border:none;color:var(--t4);font-family:'Instrument Sans';transition:color .15s}
+.bnav-tab.active{color:var(--azure)}
+.bnav-icon{font-size:1.1rem} .bnav-label{font-size:.6rem;font-weight:500}
+</style>
+</head>
+<body>
+<div class="star-bg"></div>
+
+<!-- ══════════ LANDING ══════════ -->
+<div id="landing">
+  <nav class="land-nav">
+    <div class="land-logo">Studium<span>.</span></div>
+    <div class="land-nav-r">
+      <button class="btn-secondary" style="padding:.5rem 1.25rem;font-size:.85rem" onclick="openAuth('login')">Log in</button>
+      <button class="btn-primary" style="padding:.5rem 1.35rem;font-size:.85rem" onclick="openAuth('signup')">Get started free →</button>
+    </div>
+  </nav>
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-badge"><span class="hb-dot"></span>The most advanced AI study tool ever built</div>
+    <h1>Study smarter.<br>Score <span class="hi2">higher.</span><br><span class="hi">Actually learn.</span></h1>
+    <p class="hero-sub">Studium reads your exact question, teaches you the concept, quizzes you on it, schedules your study time, and tracks what sticks — all in one place.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" style="padding:.9rem 2.4rem;font-size:1.05rem" onclick="openAuth('signup')">Start for free — no card needed</button>
+      <button class="btn-secondary" style="padding:.9rem 2.4rem;font-size:1.05rem" onclick="openAuth('login')">Log in</button>
+    </div>
+  </div>
+
+  <!-- Competitive comparison -->
+  <div class="compare-strip">
+    <div class="compare-item">
+      <div class="compare-app">Gauth AI</div>
+      <div class="compare-score" style="color:var(--rose2)">Answers</div>
+      <div class="compare-label">Just gives you the answer</div>
+    </div>
+    <div class="compare-item">
+      <div class="compare-app">Knowt</div>
+      <div class="compare-score" style="color:var(--gold2)">Flashcards</div>
+      <div class="compare-label">Only flashcards &amp; notes</div>
+    </div>
+    <div class="compare-item">
+      <div class="compare-app">Turbo Learn</div>
+      <div class="compare-score" style="color:var(--gold2)">Generic</div>
+      <div class="compare-label">AI that doesn't read your problem</div>
+    </div>
+    <div class="compare-item ours">
+      <div class="compare-app ours-lbl">Studium ✦</div>
+      <div class="compare-score ours-score">Teaches</div>
+      <div class="compare-label">Personalized to your exact question</div>
+    </div>
+  </div>
+
+  <div class="feat-section">
+    <div class="feat-grid">
+      <div class="feat-card"><div class="feat-icon-w fi-b">🧩</div><h3>Socratic Homework Helper</h3><p>Upload any problem — photo, PDF, or typed. Studium reads your exact question and guides you through it step by step, teaching you to solve it yourself.</p></div>
+      <div class="feat-card"><div class="feat-icon-w fi-g">📝</div><h3>Adaptive AI Quizzes</h3><p>AP-exam level questions generated specifically for your topic, with detailed explanations for every answer — right or wrong.</p></div>
+      <div class="feat-card"><div class="feat-icon-w fi-o">📅</div><h3>Smart Scheduler</h3><p>Syncs with Apple &amp; Google Calendar. Factors in your test dates, bedtime, extracurriculars, and class rigor to build a realistic plan.</p></div>
+      <div class="feat-card"><div class="feat-icon-w fi-r">📋</div><h3>Full Mock Exams</h3><p>Complete timed mock exams for every AP course that mirror the real College Board format — MCQ, FRQ, and scoring.</p></div>
+      <div class="feat-card"><div class="feat-icon-w fi-v">📚</div><h3>60+ Course Library</h3><p>Sourced from College Board, OpenStax, MIT OCW, and Khan Academy. Every AP, Honors, Standard, and popular college course.</p></div>
+      <div class="feat-card"><div class="feat-icon-w fi-i">⭐</div><h3>Earn Pro Free</h3><p>Every correct answer, verified homework, and study session earns XP. Hit 10,000 XP and unlock Pro at no cost — ever.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ APP ══════════ -->
+<div id="app" style="display:none">
+  <nav class="app-nav">
+    <div class="nav-l">
+      <div class="app-logo">Studium<span>.</span></div>
+      <div class="nav-tabs">
+        <button class="nav-tab active" onclick="switchPage('dash',this)">Dashboard</button>
+        <button class="nav-tab" onclick="switchPage('hw',this)">Homework</button>
+        <button class="nav-tab" onclick="switchPage('study',this)">Study</button>
+        <button class="nav-tab" onclick="switchPage('exam',this)">Mock Exams</button>
+        <button class="nav-tab" onclick="switchPage('sched',this)">Schedule</button>
+        <button class="nav-tab" onclick="switchPage('library',this)">Library</button>
+        <button class="nav-tab" onclick="switchPage('grades',this)">Grades</button>
+      </div>
+    </div>
+    <div class="nav-r">
+      <div class="xp-widget" onclick="showPaywall()">
+        <span>⭐</span>
+        <span class="xp-val" id="xpVal">0</span>
+        <div class="xp-mini-bar"><div class="xp-mini-fill" id="xpFill" style="width:0%"></div></div>
+        <span style="font-size:.68rem;color:var(--t4)">/10k</span>
+      </div>
+      <button class="pro-btn" id="proBtn" onclick="showPaywall()">✦ Pro</button>
+      <div class="avatar-wrap">
+        <div class="avatar" id="avatarBtn" onclick="toggleAvatarMenu()">?</div>
+        <div class="avatar-menu" id="avatarMenu">
+          <div class="avatar-menu-hd">
+            <div class="av-name" id="menuName">—</div>
+            <div class="av-email" id="menuEmail">—</div>
+            <div class="av-xp" id="menuXp">⭐ 0 XP</div>
+          </div>
+          <button class="av-item" onclick="switchPage('dash',null);closeAvatarMenu()">🏠 Dashboard</button>
+          <button class="av-item" onclick="showPaywall();closeAvatarMenu()">✦ Upgrade to Pro</button>
+          <button class="av-item" onclick="exportCalendar();closeAvatarMenu()">📅 Export to Calendar</button>
+          <button class="av-item" onclick="toast('Settings coming soon!');closeAvatarMenu()">⚙️ Settings</button>
+          <button class="av-item danger" onclick="signOut()">↩ Sign out</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="main">
+
+    <!-- DASHBOARD -->
+    <div id="page-dash" class="page active">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem">
+        <div>
+          <div class="page-head" style="margin:0"><h2 id="dashGreet">Good afternoon 👋</h2><p id="dashDate"></p></div>
+        </div>
+        <div class="streak-section" style="text-align:right">
+          <div style="font-size:.75rem;color:var(--t4);margin-bottom:.4rem;font-weight:600">STUDY STREAK</div>
+          <div style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;color:var(--gold2)" id="streakCount">7 🔥</div>
+          <div class="streak-row" id="streakRow"></div>
+        </div>
+      </div>
+      <div class="dash-stats">
+        <div class="stat-tile"><div class="st-lbl">XP This Week</div><div class="st-val" style="color:var(--violet2)" id="dashXp">+820</div><div class="st-sub">of 10,000 to Pro</div></div>
+        <div class="stat-tile"><div class="st-lbl">Due Today</div><div class="st-val" style="color:var(--rose2)">3</div><div class="st-sub">assignments</div></div>
+        <div class="stat-tile"><div class="st-lbl">Study Streak</div><div class="st-val" style="color:var(--gold2)">7 🔥</div><div class="st-sub">days straight</div></div>
+        <div class="stat-tile"><div class="st-lbl">Next Exam</div><div class="st-val" style="color:var(--azure)">3d</div><div class="st-sub">AP Chemistry</div></div>
+      </div>
+      <div class="slabel" style="margin-bottom:.7rem">Assignments Due</div>
+      <div class="stack" style="margin-bottom:2rem">
+        <div class="hw-item"><div class="hw-dot hd-red"></div><div class="hw-info"><div class="hw-title">AP Calculus — Related Rates Problem Set</div><div class="hw-meta">12 problems · <strong style="color:var(--rose2)">Due today</strong> · 40% of grade</div></div><div class="hw-acts"><button class="btn prim" onclick="goHW('Water drains from a conical tank (radius 5ft, height 10ft) at 2 ft³/min. How fast is the water level dropping when depth = 6ft?','AP Calculus BC')">AI Help</button><button class="btn" onclick="openVerify('AP Calc Problem Set')">✓ Done</button></div></div>
+        <div class="hw-item"><div class="hw-dot hd-yellow"></div><div class="hw-info"><div class="hw-title">AP Lang — Rhetorical Analysis Essay</div><div class="hw-meta">Essay · Due tomorrow · 30% of grade</div></div><div class="hw-acts"><button class="btn" onclick="switchPage('hw',null)">AI Help</button><button class="btn" onclick="openVerify('AP Lang Essay')">✓ Done</button></div></div>
+        <div class="hw-item"><div class="hw-dot hd-green"></div><div class="hw-info"><div class="hw-title">US History — Chapter 22 Reading Notes</div><div class="hw-meta">Due Friday · 10% of grade</div></div><div class="hw-acts"><button class="btn" onclick="switchPage('hw',null)">AI Help</button><button class="btn" onclick="openVerify('History Notes')">✓ Done</button></div></div>
+      </div>
+      <div class="slabel" style="margin-bottom:.7rem">Upcoming Tests & Mock Exams</div>
+      <div class="stack" style="margin-bottom:2rem">
+        <div class="hw-item"><div class="hw-dot hd-red"></div><div class="hw-info"><div class="hw-title">AP Chemistry — Unit 5 Thermodynamics Exam</div><div class="hw-meta">In 3 days · 40% of grade · Highest urgency</div></div><div class="hw-acts"><button class="btn succ" onclick="goStudy('quiz','AP Chemistry — Thermodynamics & Gibbs Free Energy')">Study</button><button class="btn" onclick="startMockExam('AP Chemistry')">Mock Exam</button></div></div>
+        <div class="hw-item"><div class="hw-dot hd-yellow"></div><div class="hw-info"><div class="hw-title">AP Calculus BC — Integration Quiz</div><div class="hw-meta">In 5 days · 20% of grade</div></div><div class="hw-acts"><button class="btn succ" onclick="goStudy('quiz','AP Calculus BC — Integration Techniques')">Study</button></div></div>
+      </div>
+      <div class="slabel" style="margin-bottom:.7rem">AI Insight</div>
+      <div class="ai-bubble">
+        <div class="ai-lbl"><span class="ai-dot"></span>Studium AI</div>
+        <p id="dashInsight">Your <strong>AP Chemistry exam</strong> is in 3 days and your current grade is B+. Based on your quiz history, <strong>reaction kinetics</strong> and <strong>Gibbs free energy</strong> are weakest. Recommend 60 min today on thermodynamics, then a full practice quiz tomorrow. <a href="#" onclick="goStudy('lesson','AP Chemistry — Thermodynamics');return false">Start guided lesson →</a></p>
+      </div>
+    </div>
+
+    <!-- HOMEWORK -->
+    <div id="page-hw" class="page">
+      <div class="page-head"><h2>Homework Helper</h2><p>Upload any problem or type it — AI reads your exact question and guides you step by step</p></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem">
+        <div>
+          <div class="slabel">Your Problem</div>
+          <div class="upload-zone" id="hwZone" onclick="fakeHWUpload()" ondragover="this.classList.add('over');event.preventDefault()" ondragleave="this.classList.remove('over')" ondrop="handleHWDrop(event)">
+            <div class="uz-icon" id="hwZoneIcon">📎</div>
+            <div class="uz-title" id="hwZoneTitle">Drop your homework here</div>
+            <div class="uz-sub" id="hwZoneSub">JPG · PNG · PDF · HEIC · or drag &amp; drop</div>
+          </div>
+          <div style="text-align:center;margin:.75rem 0;font-size:.76rem;color:var(--t4)">— or type your question —</div>
+          <div class="field"><textarea id="hwInput" rows="5" placeholder="Paste your homework question here exactly as written..."></textarea></div>
+          <div class="grid2">
+            <div class="field"><label>Subject</label>
+              <select id="hwSubject">
+                <option>AP Calculus AB</option><option>AP Calculus BC</option><option>AP Statistics</option>
+                <option>AP Chemistry</option><option>AP Biology</option><option>AP Physics 1</option>
+                <option>AP Physics 2</option><option>AP Physics C: Mechanics</option><option>AP Physics C: E&amp;M</option>
+                <option>AP Environmental Science</option><option>AP Computer Science A</option>
+                <option>AP English Language</option><option>AP English Literature</option>
+                <option>AP US History</option><option>AP World History</option><option>AP European History</option>
+                <option>AP Human Geography</option><option>AP Psychology</option>
+                <option>AP Economics (Micro)</option><option>AP Economics (Macro)</option>
+                <option>AP Government &amp; Politics</option><option>AP Spanish Language</option>
+                <option>Honors Algebra II</option><option>Honors Precalculus</option>
+                <option>Honors Geometry</option><option>Honors Physics</option><option>Honors Chemistry</option>
+                <option>Algebra I</option><option>Algebra II</option><option>Geometry</option>
+                <option>Precalculus</option><option>Biology</option><option>Chemistry</option>
+                <option>Physics</option><option>English 9-12</option><option>US History</option>
+                <option>World History</option><option>Spanish I/II</option>
+                <option>College Calculus</option><option>College Chemistry</option><option>College Biology</option>
+                <option>College Physics</option><option>College Psychology</option>
+                <option>College Economics</option><option>College Computer Science</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field"><label>Difficulty Feel</label>
+              <select id="hwDiff">
+                <option>I have no idea where to start</option>
+                <option>I understand it a little</option>
+                <option>I know the approach but getting stuck</option>
+                <option>Almost there, just need a check</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn prim lg full" id="hwBtn" onclick="doBreakdown()">Break it down ✦</button>
+          <div id="hwVerify" style="display:none;margin-top:1.5rem">
+            <div class="divider"></div>
+            <div class="slabel">Verify Completion (+25 XP)</div>
+            <p style="font-size:.81rem;color:var(--t3);margin-bottom:.75rem">Upload a photo of your finished work to earn XP and mark complete</p>
+            <div class="upload-zone" onclick="openVerify('Homework')" style="padding:1.5rem">
+              <div class="uz-icon">📸</div><div class="uz-title">Upload completed work</div><div class="uz-sub">Photo, scan, or PDF</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="slabel">Step-by-Step Breakdown</div>
+          <div id="hwSteps">
+            <div class="text-center" style="padding:4rem 1rem;color:var(--t4)">
+              <div style="font-size:2.5rem;margin-bottom:1rem">🧠</div>
+              <div style="font-size:.87rem">Your guided steps will appear here</div>
+              <div style="font-size:.76rem;margin-top:.5rem;color:var(--t4)">Unlike Gauth, Studium teaches you — not just gives the answer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STUDY -->
+    <div id="page-study" class="page">
+      <div class="page-head"><h2>Study Tools</h2><p>AI-powered study formats — all personalized to your exact topic, not generic templates</p></div>
+      <div class="tool-bar">
+        <button class="tbtn on" onclick="switchStudy('quiz',this)">📝 Quiz Me</button>
+        <button class="tbtn" onclick="switchStudy('lesson',this)">📖 AI Lesson</button>
+        <button class="tbtn" onclick="switchStudy('fc',this)">🃏 Flashcards</button>
+        <button class="tbtn" onclick="switchStudy('pod',this)">🎙️ Podcast<span class="pro-pip">Pro</span></button>
+        <button class="tbtn" onclick="switchStudy('upload',this)">⬆️ Upload Notes</button>
+      </div>
+
+      <!-- QUIZ -->
+      <div id="sm-quiz">
+        <div style="display:grid;grid-template-columns:300px 1fr;gap:1.5rem">
+          <div>
+            <div class="slabel">Settings</div>
+            <div class="card card-p">
+              <div class="field"><label>Topic</label>
+                <input type="text" id="qTopicInput" placeholder="e.g. AP Chemistry — Le Chatelier's Principle" value="AP Chemistry — Thermodynamics">
+              </div>
+              <div class="field"><label>Difficulty</label>
+                <select id="qDiff">
+                  <option>Mixed — AP Exam style</option>
+                  <option>Conceptual understanding</option>
+                  <option>Calculation &amp; application</option>
+                  <option>Hard — FRQ level</option>
+                </select>
+              </div>
+              <div class="field"><label>Questions</label>
+                <select id="qCount"><option>5</option><option>10</option><option selected>15</option><option>20</option></select>
+              </div>
+              <button class="btn prim full" onclick="genQuiz()">Generate Quiz ✦</button>
+            </div>
+            <div id="qScoreBox" style="display:none;margin-top:1rem" class="card card-p">
+              <div class="slabel">Score</div>
+              <div style="font-family:'Syne',sans-serif;font-size:2.5rem;font-weight:700;color:var(--gold2)" id="qScoreNum">—</div>
+              <div style="font-size:.78rem;color:var(--t3);margin-top:.25rem" id="qScoreSub"></div>
+              <div style="font-size:.78rem;color:var(--violet3);margin-top:.35rem" id="qXpEarned"></div>
+            </div>
+          </div>
+          <div id="qArea">
+            <div class="text-center" style="padding:4rem 1rem;color:var(--t4)"><div style="font-size:2.5rem;margin-bottom:1rem">📝</div><div style="font-size:.87rem">Enter a specific topic and generate your quiz</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LESSON -->
+      <div id="sm-lesson" style="display:none">
+        <div style="display:grid;grid-template-columns:280px 1fr;gap:1.5rem">
+          <div>
+            <div class="slabel">Settings</div>
+            <div class="card card-p">
+              <div class="field"><label>Exact Topic</label><input type="text" id="lTopic" value="AP Chemistry — Thermodynamics &amp; Gibbs Free Energy" placeholder="Be specific"></div>
+              <div class="field"><label>Teaching Style</label>
+                <select id="lStyle">
+                  <option>Intuitive — analogies &amp; stories</option>
+                  <option>Technical — precise definitions</option>
+                  <option>Visual — mental models &amp; diagrams</option>
+                  <option>Socratic — question-led discovery</option>
+                  <option>Exam-focused — what will be tested</option>
+                </select>
+              </div>
+              <div class="field"><label>Depth</label>
+                <select id="lDepth">
+                  <option>Quick overview (5 min)</option>
+                  <option selected>Full lesson (10 min)</option>
+                  <option>Deep dive (20 min)</option>
+                </select>
+              </div>
+              <button class="btn prim full" onclick="genLesson()">Generate Lesson ✦</button>
+            </div>
+          </div>
+          <div id="lArea">
+            <div class="text-center" style="padding:4rem 1rem;color:var(--t4)"><div style="font-size:2.5rem;margin-bottom:1rem">📖</div><div style="font-size:.87rem">Enter a specific topic and generate your lesson</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FLASHCARDS -->
+      <div id="sm-fc" style="display:none">
+        <div style="display:grid;grid-template-columns:270px 1fr;gap:1.5rem">
+          <div>
+            <div class="slabel">Settings</div>
+            <div class="card card-p">
+              <div class="field"><label>Topic</label><input type="text" id="fcTopic" value="AP Chemistry — Thermodynamics" placeholder="Specific topic"></div>
+              <div class="field"><label>Cards</label><select id="fcCount"><option>8</option><option selected>12</option><option>16</option><option>20</option></select></div>
+              <button class="btn prim full" onclick="genFC()">Generate Cards ✦</button>
+            </div>
+            <div class="card card-p" style="margin-top:1rem">
+              <div style="font-size:.78rem;color:var(--t3);margin-bottom:.4rem">Progress</div>
+              <div id="fcProgNum" style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700">— / —</div>
+              <div id="fcRatings" style="font-size:.74rem;color:var(--t4);margin-top:.35rem"></div>
+            </div>
+          </div>
+          <div id="fcArea">
+            <div class="text-center" style="padding:4rem 1rem;color:var(--t4)"><div style="font-size:2.5rem;margin-bottom:1rem">🃏</div><div style="font-size:.87rem">Generate flashcards to begin</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PODCAST -->
+      <div id="sm-pod" style="display:none">
+        <div style="max-width:580px">
+          <div class="card card-p">
+            <span style="font-size:.68rem;text-transform:uppercase;letter-spacing:.6px;color:var(--gold2);font-weight:600;background:rgba(200,146,42,.12);border:1px solid rgba(200,146,42,.25);padding:.2rem .65rem;border-radius:50px">Pro Feature</span>
+            <h3 style="font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:700;margin:1rem 0 .4rem">AI Podcast Mode</h3>
+            <p style="font-size:.84rem;color:var(--t2);line-height:1.65;margin-bottom:1.25rem">Convert any topic or your own notes into a natural, engaging 5–10 minute audio-style lesson. Study while commuting, at the gym, or relaxing.</p>
+            <div class="alert-box ab-info" style="margin-bottom:1.25rem">⭐ You have <strong id="podXP">0</strong> / 10,000 XP. Keep studying to unlock for free!</div>
+            <button class="btn gold" onclick="showPaywall()">Upgrade to Pro — $9/mo</button>
+            <div class="divider"></div>
+            <div class="slabel">Demo Preview</div>
+            <div class="card-sm" style="padding:1.5rem">
+              <div style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:.2rem">AP Chemistry: Thermodynamics Explained</div>
+              <div style="font-size:.75rem;color:var(--t4);margin-bottom:.25rem">AI-generated · 8:42</div>
+              <div class="pod-waveform" id="podWave"></div>
+              <div class="pod-controls">
+                <button class="pod-play-btn" id="podBtn" onclick="togglePod()">▶</button>
+                <input type="range" class="pod-scrub" min="0" max="100" value="0" id="podScrub">
+                <span class="pod-time" id="podTime">0:00 / 8:42</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UPLOAD NOTES -->
+      <div id="sm-upload" style="display:none">
+        <div style="max-width:640px">
+          <div class="slabel">Upload Your Notes</div>
+          <div class="upload-zone" id="notesZone" onclick="fakeNotesUpload()">
+            <div class="uz-icon" id="notesIcon">📄</div>
+            <div class="uz-title" id="notesTitle">Drop your notes here</div>
+            <div class="uz-sub" id="notesSub">PDF · JPG · PNG · DOCX · Handwritten OK</div>
+          </div>
+          <div style="text-align:center;margin:.75rem 0;font-size:.76rem;color:var(--t4)">— or paste text —</div>
+          <div class="field"><textarea id="notesText" rows="8" placeholder="Paste your notes here..."></textarea></div>
+          <div class="grid2">
+            <div class="field"><label>Class</label><select id="notesClass"><option>AP Chemistry</option><option>AP Calculus BC</option><option>AP Biology</option><option>AP US History</option><option>AP English Language</option></select></div>
+            <div class="field"><label>Unit / Topic</label><input type="text" id="notesUnit" placeholder="e.g. Thermodynamics"></div>
+          </div>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+            <button class="btn prim" onclick="processNotes('quiz')">→ Quiz Me</button>
+            <button class="btn" onclick="processNotes('lesson')">→ AI Lesson</button>
+            <button class="btn" onclick="processNotes('fc')">→ Flashcards</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOCK EXAMS -->
+    <div id="page-exam" class="page">
+      <div class="page-head"><h2>Mock Exams</h2><p>Full-length practice exams mirroring the exact format of AP, SAT, and other standardized tests</p></div>
+      <div id="examSelectView">
+        <div class="slabel">Choose Your Exam</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem" id="examGrid"></div>
+      </div>
+      <div id="examActiveView" style="display:none">
+        <div class="exam-banner">
+          <div>
+            <h3 id="examTitle">AP Chemistry — Full Practice Exam</h3>
+            <p id="examSubtitle">Section 1: Multiple Choice · 60 questions · 90 minutes</p>
+          </div>
+          <div style="text-align:right">
+            <div class="exam-timer" id="examTimer">90:00</div>
+            <div style="font-size:.72rem;color:var(--t3);margin-top:.25rem">Time remaining</div>
+          </div>
+        </div>
+        <div class="exam-meta">
+          <div class="exam-meta-item"><strong id="examQNum">Question 1 of 60</strong>Multiple Choice</div>
+          <div class="exam-meta-item"><strong id="examScore">—</strong>Current Score</div>
+          <div class="exam-meta-item"><strong id="examProgress">0%</strong>Complete</div>
+        </div>
+        <div id="examQArea"></div>
+        <div style="display:flex;justify-content:space-between;margin-top:1.5rem">
+          <button class="btn" id="examPrevBtn" onclick="examNav(-1)">← Previous</button>
+          <button class="btn prim" id="examNextBtn" onclick="examNav(1)">Next →</button>
+        </div>
+      </div>
+      <div id="examResultView" style="display:none">
+        <div class="card card-p text-center" style="max-width:600px;margin:0 auto;padding:3rem">
+          <div style="font-size:3rem;margin-bottom:1rem" id="examResultEmoji">🎯</div>
+          <div style="font-family:'Syne',sans-serif;font-size:3.5rem;font-weight:800;color:var(--gold2)" id="examResultScore">—</div>
+          <div style="font-size:1.1rem;color:var(--t2);margin:.5rem 0 .25rem" id="examResultLabel">—</div>
+          <div style="font-size:.84rem;color:var(--t3);margin-bottom:1.5rem" id="examAPScore">Estimated AP Score: —</div>
+          <div id="examResultBreakdown" style="text-align:left;margin-bottom:2rem"></div>
+          <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap">
+            <button class="btn prim" onclick="showExamSelect()">Try Another Exam</button>
+            <button class="btn" onclick="reviewExam()">Review Answers</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCHEDULER -->
+    <div id="page-sched" class="page">
+      <div class="page-head"><h2>Smart Scheduler</h2><p>AI-built study calendar — factors in tests, sleep, extracurriculars, and class rigor</p></div>
+      <div class="sched-grid">
+        <div>
+          <div class="slabel">My Classes</div>
+          <div style="display:flex;flex-direction:column;gap:.55rem" id="classStack">
+            <div class="class-row sel" onclick="selClass(this)"><div class="cr-name">AP Calculus BC</div><div class="cr-meta">Period 2 · <span class="gchip gA">A−</span></div><div class="rigor-rail"><div class="rigor-bar" style="width:90%;background:var(--rose2)"></div></div></div>
+            <div class="class-row" onclick="selClass(this)"><div class="cr-name">AP Chemistry</div><div class="cr-meta">Period 3 · <span class="gchip gB">B+</span></div><div class="rigor-rail"><div class="rigor-bar" style="width:85%;background:var(--rose2)"></div></div></div>
+            <div class="class-row" onclick="selClass(this)"><div class="cr-name">AP English Language</div><div class="cr-meta">Period 1 · <span class="gchip gA">A</span></div><div class="rigor-rail"><div class="rigor-bar" style="width:65%;background:var(--gold2)"></div></div></div>
+            <div class="class-row" onclick="selClass(this)"><div class="cr-name">Honors US History</div><div class="cr-meta">Period 4 · <span class="gchip gB">B</span></div><div class="rigor-rail"><div class="rigor-bar" style="width:55%;background:var(--gold2)"></div></div></div>
+            <div class="class-row" onclick="selClass(this)"><div class="cr-name">AP Spanish Language</div><div class="cr-meta">Period 5 · <span class="gchip gC">C+</span></div><div class="rigor-rail"><div class="rigor-bar" style="width:75%;background:var(--gold2)"></div></div></div>
+          </div>
+          <button class="btn full mt1" onclick="toast('Add class coming soon!')">+ Add class</button>
+          <div class="divider"></div>
+          <div class="slabel">Preferences</div>
+          <div class="field"><label>Bedtime</label>
+            <select id="bedtime">
+              <option>8:00 PM</option><option>8:30 PM</option><option>9:00 PM</option><option>9:30 PM</option>
+              <option>10:00 PM</option><option>10:30 PM</option><option selected>11:00 PM</option><option>11:30 PM</option>
+              <option>Midnight</option><option>12:30 AM</option><option>1:00 AM</option><option>1:30 AM</option>
+              <option>2:00 AM</option><option>Varies / No schedule</option>
+            </select>
+          </div>
+          <div class="field"><label>Extracurriculars</label>
+            <select><option>Soccer (Mon/Wed/Fri)</option><option>Drama (Tue/Thu)</option><option>Basketball (Daily)</option><option>None</option><option>Custom...</option></select>
+          </div>
+          <div class="field"><label>Study style</label>
+            <select><option selected>Spread out (low stress)</option><option>Front-loaded</option><option>Cramming OK</option></select>
+          </div>
+          <div class="field"><label>Calendar Sync</label>
+            <select id="calSync"><option>None</option><option>Apple Calendar</option><option>Google Calendar</option></select>
+          </div>
+          <button class="btn succ full" onclick="awardXP(5,'Schedule regenerated');toast('Schedule updated!')">Regenerate schedule ✦</button>
+          <button class="btn full mt1" onclick="exportCalendar()">📅 Export to Calendar</button>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.7rem">
+            <div class="slabel" style="margin:0">This Week</div>
+            <div style="display:flex;gap:.75rem;font-size:.7rem;color:var(--t4)">
+              <span><span style="display:inline-block;width:8px;height:8px;background:rgba(85,51,170,.6);border-radius:2px;margin-right:4px"></span>Study</span>
+              <span><span style="display:inline-block;width:8px;height:8px;background:rgba(168,48,64,.6);border-radius:2px;margin-right:4px"></span>Test</span>
+              <span><span style="display:inline-block;width:8px;height:8px;background:rgba(200,146,42,.6);border-radius:2px;margin-right:4px"></span>HW</span>
+            </div>
+          </div>
+          <div class="week-wrap">
+            <div class="week-grid">
+              <div class="week-head">Mon</div><div class="week-head">Tue</div><div class="week-head">Wed</div><div class="week-head today">Thu ·</div><div class="week-head">Fri</div><div class="week-head">Sat</div><div class="week-head">Sun</div>
+              <div class="day-col"><div class="sblock sb-study">Calc Study · 45m</div><div class="sblock sb-hw">AP Lang Essay</div></div>
+              <div class="day-col"><div class="sblock sb-study">Chem Review · 60m</div><div class="sblock sb-study">Spanish Vocab · 20m</div></div>
+              <div class="day-col"><div class="sblock sb-hw">History Notes</div><div class="sblock sb-study">Calc Study · 30m</div></div>
+              <div class="day-col today"><div class="sblock sb-study">Chem Study · 90m</div><div class="sblock sb-test">CHEM EXAM ⚠</div></div>
+              <div class="day-col"><div class="sblock sb-study">Calc Review · 45m</div><div class="sblock sb-quiz">Calc Quiz</div></div>
+              <div class="day-col"><div class="sblock sb-study">Calc Deep Dive · 2h</div><div class="sblock sb-study">Spanish Practice · 30m</div></div>
+              <div class="day-col"><div class="sblock sb-hw">Rest / Catch-up</div></div>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="slabel">Add Assignment / Test</div>
+          <div class="grid2">
+            <div class="field"><label>Class</label><select><option>AP Calculus BC</option><option>AP Chemistry</option><option>AP English Language</option><option>Honors US History</option><option>AP Spanish</option></select></div>
+            <div class="field"><label>Type</label><select><option>Homework</option><option>Quiz</option><option>Test</option><option>Exam</option><option>Project</option></select></div>
+            <div class="field"><label>Title</label><input type="text" placeholder="e.g. Unit 6 Test"></div>
+            <div class="field"><label>Due Date</label><input type="date"></div>
+          </div>
+          <div class="field"><label>Weight (% of grade)</label><input type="number" placeholder="e.g. 20" style="max-width:130px"></div>
+          <button class="btn prim" onclick="awardXP(5,'Assignment added');toast('Added to schedule!')">Add to schedule</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIBRARY -->
+    <div id="page-library" class="page">
+      <div class="page-head"><h2>Study Library</h2><p>Pre-built materials sourced from College Board, OpenStax, MIT OCW, and Khan Academy</p></div>
+      <div class="lib-top">
+        <button class="filt-btn on" onclick="filterLib('all',this)">All Courses</button>
+        <button class="filt-btn" onclick="filterLib('ap',this)">AP</button>
+        <button class="filt-btn" onclick="filterLib('hon',this)">Honors</button>
+        <button class="filt-btn" onclick="filterLib('std',this)">Standard</button>
+        <button class="filt-btn" onclick="filterLib('col',this)">College</button>
+        <input type="text" style="height:34px;max-width:200px;padding:0 .8rem;font-size:.8rem;margin-left:auto" placeholder="Search courses..." oninput="searchLib(this.value)">
+      </div>
+      <div class="lib-grid" id="libGrid"></div>
+    </div>
+
+    <!-- GRADES -->
+    <div id="page-grades" class="page">
+      <div class="page-head"><h2>Grade Tracker</h2><p>Track every assignment with its weight — see exactly what's most urgent and most impactful</p></div>
+      <div class="grades-grid" id="gradesGrid"></div>
+    </div>
+
+  </div><!-- /main -->
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav">
+    <button class="bnav-tab active" onclick="switchPage('dash',null);setBNav(this)"><span class="bnav-icon">🏠</span><span class="bnav-label">Home</span></button>
+    <button class="bnav-tab" onclick="switchPage('hw',null);setBNav(this)"><span class="bnav-icon">🧩</span><span class="bnav-label">Homework</span></button>
+    <button class="bnav-tab" onclick="switchPage('study',null);setBNav(this)"><span class="bnav-icon">📝</span><span class="bnav-label">Study</span></button>
+    <button class="bnav-tab" onclick="switchPage('exam',null);setBNav(this)"><span class="bnav-icon">📋</span><span class="bnav-label">Exams</span></button>
+    <button class="bnav-tab" onclick="switchPage('library',null);setBNav(this)"><span class="bnav-icon">📚</span><span class="bnav-label">Library</span></button>
+    <button class="bnav-tab" onclick="switchPage('grades',null);setBNav(this)"><span class="bnav-icon">📊</span><span class="bnav-label">Grades</span></button>
+  </div>
+</div>
+
+<!-- ══════════ AUTH MODAL ══════════ -->
+<div class="modal-bg" id="authModal" onclick="if(event.target.id==='authModal')closeModal('authModal')">
+  <div class="auth-modal-box">
+    <div id="authHeader">
+      <div class="auth-logo">Studium<span>.</span></div>
+      <div class="auth-tagline">The AI study tool that actually teaches you</div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Log in</button>
+        <button class="auth-tab" id="tabSignup" onclick="switchAuthTab('signup')">Sign up</button>
+      </div>
+    </div>
+    <div class="auth-error" id="authError"></div>
+    <div class="auth-success" id="authSuccess"></div>
+    <!-- LOGIN -->
+    <div id="loginForm" class="auth-form">
+      <div class="auth-field"><label>Email</label><input class="auth-input" type="email" id="loginEmail" placeholder="you@email.com" autocomplete="email" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <div class="auth-field"><label>Password</label><input class="auth-input" type="password" id="loginPassword" placeholder="Your password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <div style="text-align:right;margin-top:-.25rem"><a style="font-size:.78rem;color:var(--azure);cursor:pointer" onclick="showForgotPassword()">Forgot password?</a></div>
+      <button class="auth-submit" id="loginBtn" onclick="doLogin()">Log in →</button>
+      <p style="font-size:.73rem;color:var(--t4);text-align:center;margin-top:.25rem">Demo: alex@studium.app / demo1234</p>
+    </div>
+    <!-- SIGNUP -->
+    <div id="signupForm" class="auth-form" style="display:none">
+      <div class="grid2" style="gap:.75rem">
+        <div class="auth-field"><label>First name</label><input class="auth-input" type="text" id="signupFirst" placeholder="Alex" autocomplete="given-name"></div>
+        <div class="auth-field"><label>Last name</label><input class="auth-input" type="text" id="signupLast" placeholder="Johnson" autocomplete="family-name"></div>
+      </div>
+      <div class="auth-field"><label>Email</label><input class="auth-input" type="email" id="signupEmail" placeholder="you@email.com" autocomplete="email"></div>
+      <div class="auth-field">
+        <label>Password</label>
+        <input class="auth-input" type="password" id="signupPassword" placeholder="Create a password" autocomplete="new-password" oninput="checkPwStrength(this.value)" onkeydown="if(event.key==='Enter')doSignup()">
+        <div class="pw-strength" id="pwStrength"><div class="pw-seg" id="ps0"></div><div class="pw-seg" id="ps1"></div><div class="pw-seg" id="ps2"></div><div class="pw-seg" id="ps3"></div></div>
+        <div class="pw-strength-label" id="pwLabel"></div>
+      </div>
+      <div class="auth-field"><label>Grade <span style="color:var(--t4);font-weight:400">(optional)</span></label>
+        <select class="auth-input" id="signupGrade" style="padding:.72rem 1rem">
+          <option value="">Select your grade</option>
+          <option>9th Grade (Freshman)</option><option>10th Grade (Sophomore)</option>
+          <option>11th Grade (Junior)</option><option>12th Grade (Senior)</option><option>College / Other</option>
+        </select>
+      </div>
+      <button class="auth-submit" id="signupBtn" onclick="doSignup()">Create account →</button>
+      <div style="font-size:.73rem;color:var(--t4);text-align:center;margin-top:.5rem;line-height:1.55">By signing up you agree to our <a style="color:var(--azure);cursor:pointer">Terms</a> and <a style="color:var(--azure);cursor:pointer">Privacy Policy</a></div>
+    </div>
+    <!-- FORGOT -->
+    <div id="forgotForm" class="auth-form" style="display:none">
+      <p style="font-size:.84rem;color:var(--t2);margin-bottom:.75rem;line-height:1.65">Enter your email and we'll send a reset link.</p>
+      <div class="auth-field"><label>Email</label><input class="auth-input" type="email" id="forgotEmail" placeholder="you@email.com" onkeydown="if(event.key==='Enter')doForgotPassword()"></div>
+      <button class="auth-submit" onclick="doForgotPassword()">Send reset link</button>
+      <div class="auth-footer" style="margin-top:1rem"><a onclick="switchAuthTab('login')">← Back to log in</a></div>
+    </div>
+    <!-- VERIFY OTP -->
+    <div id="verifyScreen" class="verify-screen">
+      <div class="verify-icon">📬</div>
+      <div class="verify-title">Check your email</div>
+      <div class="verify-sub">We sent a 6-digit code to<br><strong id="verifyEmailDisplay">your email</strong></div>
+      <div class="otp-row">
+        <input class="otp-input" id="otp0" maxlength="1" type="text" inputmode="numeric" onkeydown="otpKey(event,0)" oninput="otpInput(event,0)">
+        <input class="otp-input" id="otp1" maxlength="1" type="text" inputmode="numeric" onkeydown="otpKey(event,1)" oninput="otpInput(event,1)">
+        <input class="otp-input" id="otp2" maxlength="1" type="text" inputmode="numeric" onkeydown="otpKey(event,2)" oninput="otpInput(event,2)">
+        <input class="otp-input" id="otp3" maxlength="1" type="text" inputmode="numeric" onkeydown="otpKey(event,3)" oninput="otpInput(event,3)">
+        <input class="otp-input" id="otp4" maxlength="1" type="text" inputmode="numeric" onkeydown="otpKey(event,4)" oninput="otpInput(event,4)">
+        <input class="otp-input" id="otp5" maxlength="1" type="text" inputmode="numeric" onkeydown="otpKey(event,5)" oninput="otpInput(event,5)">
+      </div>
+      <button class="auth-submit" id="verifyBtn" onclick="verifyOTP()" style="width:100%;max-width:280px">Verify email</button>
+      <div class="verify-resend" style="margin-top:1rem">Didn't get it? <a id="resendLink" onclick="resendOTP()">Resend code</a><span id="resendTimer" style="display:none"> in <span class="verify-timer" id="timerCount">60</span>s</span></div>
+      <div style="font-size:.78rem;color:var(--t4);margin-top:.75rem"><a style="color:var(--azure);cursor:pointer" onclick="backToSignup()">← Wrong email?</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAYWALL MODAL ══════════ -->
+<div class="modal-bg" id="pwModal" onclick="if(event.target.id==='pwModal')closeModal('pwModal')">
+  <div class="modal-box">
+    <div class="pw-badge">✦ Studium Pro</div>
+    <h2 style="font-size:1.9rem;margin-bottom:.55rem;font-family:'Syne',sans-serif;font-weight:800">Unlock everything.</h2>
+    <p style="font-size:.87rem;color:var(--t2);line-height:1.65;margin-bottom:1.75rem">AI podcasts, unlimited homework help, full library, advanced scheduling, mock exam grading, and priority AI.</p>
+    <!-- RevenueCat injects here when SDK is loaded -->
+    <div id="rcPackages" style="display:none"></div>
+    <!-- Fallback plans (shown when RevenueCat not connected) -->
+    <div class="pw-plans" id="pwFallback">
+      <div class="pw-plan">
+        <div class="pw-plan-name">Free</div>
+        <div class="pw-price">$0 <span>/mo</span></div>
+        <ul class="pw-feats"><li>5 homework helps/day</li><li>Basic quiz generator</li><li>4 library courses</li><li>Basic scheduler</li><li>XP system</li></ul>
+      </div>
+      <div class="pw-plan hl">
+        <div class="pw-plan-name" style="color:var(--gold2)">Pro ✦</div>
+        <div class="pw-price" style="color:var(--gold2)">$9.99 <span>/mo</span></div>
+        <ul class="pw-feats"><li>Unlimited everything</li><li>AI Podcast generation</li><li>60+ course library</li><li>Full mock exams + scoring</li><li>Smart AI scheduler</li><li>Grade analyzer</li><li>Priority AI responses</li></ul>
+        <button class="btn gold full" style="margin-top:1rem" onclick="purchasePro()">Subscribe — $9.99/mo</button>
+        <button class="btn full" style="margin-top:.5rem;font-size:.78rem" onclick="restorePurchases()">Restore purchases</button>
+      </div>
+    </div>
+    <div class="pw-xp-note">⭐ Or reach <strong>10,000 XP</strong> to unlock Pro free — you have <span id="pwXP">0</span> XP</div>
+    <div class="pw-rate-note">XP rates: +15 correct quiz answer · +20 notes uploaded · +25 homework verified · +10 study session · +8 homework step · +5 scheduling</div>
+    <div style="text-align:center;margin-top:.75rem;font-size:.76rem;color:var(--t4)">
+      Powered by <strong style="color:var(--t3)">RevenueCat</strong> — 
+      <a href="https://app.revenuecat.com" target="_blank" style="color:var(--azure)">Connect your account →</a>
+    </div>
+    <button class="pw-close" onclick="closeModal('pwModal')">No thanks, keep earning XP</button>
+  </div>
+</div>
+
+<!-- VERIFY DONE MODAL -->
+<div class="modal-bg" id="verModal" onclick="if(event.target.id==='verModal')closeModal('verModal')">
+  <div class="modal-box" style="max-width:420px">
+    <h2 style="font-size:1.4rem;margin-bottom:.4rem;font-family:'Syne',sans-serif">Verify Completion 📸</h2>
+    <p style="font-size:.84rem;color:var(--t2);margin-bottom:1.25rem" id="verName">Upload your finished work to earn 25 XP.</p>
+    <div class="upload-zone" onclick="completeVerify()" style="margin-bottom:1.25rem;cursor:pointer">
+      <div class="uz-icon">📎</div><div class="uz-title">Upload finished work</div><div class="uz-sub">Photo, scan, or PDF of your answers</div>
+    </div>
+    <button class="btn prim full" onclick="completeVerify()">Submit for +25 XP</button>
+    <button class="pw-close" onclick="closeModal('verModal')">Cancel</button>
+  </div>
+</div>
+
+<!-- LIBRARY DETAIL MODAL -->
+<div class="modal-bg" id="libModal" onclick="if(event.target.id==='libModal')closeModal('libModal')">
+  <div class="modal-box" style="max-width:560px">
+    <div id="libModalLevel" style="font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.4rem"></div>
+    <h2 id="libModalTitle" style="font-size:1.5rem;margin-bottom:.4rem;font-family:'Syne',sans-serif"></h2>
+    <p id="libModalDesc" style="font-size:.84rem;color:var(--t2);margin-bottom:.75rem;line-height:1.6"></p>
+    <div id="libModalSource" style="font-size:.74rem;color:var(--t4);margin-bottom:1.25rem"></div>
+    <div style="display:flex;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap">
+      <button class="btn prim" onclick="startLibStudy()">Study Unit 1 ✦</button>
+      <button class="btn danger" onclick="startMockFromLib()">📋 Full Mock Exam</button>
+    </div>
+    <div class="slabel">Units — half available free, all with Pro</div>
+    <div id="libModalUnits" class="unit-list"></div>
+    <button class="pw-close" style="display:inline;margin:1rem 0 0" onclick="closeModal('libModal')">Close</button>
+  </div>
+</div>
+
+<!-- XP Toast -->
+<div class="xp-toast" id="xpToast"></div>
+
+<!-- ════════════════════════════════════════════
+     JAVASCRIPT
+     ════════════════════════════════════════════ -->
+<script>
+'use strict';
+
+// ── STATE ──
+const S = {
+  xp: 0, XP_MAX: 10000, isPro: false, currentUser: null,
+  hwStepsData: [], quizQs: [], quizIdx: 0, quizCorrect: 0, quizAnswered: 0,
+  fcCards: [], fcIdx: 0, fcFlipped: false, fcR: {hard:0,ok:0,easy:0},
+  podPlaying: false, podSec: 0, podInt: null,
+  libFilter: 'all', libSearch: '', currentLibCourse: null,
+  examCourse: null, examQs: [], examIdx: 0, examCorrect: 0, examAnswered: [],
+  examTimerInt: null, examSecsLeft: 0,
+  pendingUser: null,
+};
+let verifyCode = '', resendTimerInt = null, resendCooldown = 60;
+
+// ── API ──
+const API = 'https://api.anthropic.com/v1/messages';
+const MODEL = 'claude-sonnet-4-20250514';
+// ── RevenueCat Web Key — replace with yours from app.revenuecat.com ──
+const RC_KEY = 'test_ZVNCYiDfOmOuZQIUxGMTkppEOLr';
+
+async function callClaude(sys, user, maxTok = 1000) {
+  const res = await fetch(API, {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({model:MODEL, max_tokens:maxTok, system:sys, messages:[{role:'user',content:user}]})
+  });
+  const d = await res.json();
+  if (d.error) throw new Error(d.error.message);
+  return d.content.map(b=>b.text||'').join('');
+}
+
+// ── REVENUECAT ──
+async function initRevenueCat() {
+  try {
+    if (typeof Purchases === 'undefined') { console.log('[Studium] RevenueCat not loaded — demo mode'); return; }
+    await Purchases.configure({apiKey: RC_KEY});
+    const offerings = await Purchases.getOfferings();
+    if (offerings.current?.availablePackages?.length) {
+      renderRCPackages(offerings.current.availablePackages);
+    }
+    const info = await Purchases.getCustomerInfo();
+    applyProStatus(info);
+  } catch(e) { console.log('[Studium] RC:', e.message); }
+}
+
+function renderRCPackages(packages) {
+  const wrap = document.getElementById('rcPackages');
+  const fallback = document.getElementById('pwFallback');
+  if (!wrap) return;
+  wrap.style.display = 'block';
+  if (fallback) fallback.style.display = 'none';
+  wrap.innerHTML = packages.map(pkg => {
+    const isAnnual = pkg.packageType === 'ANNUAL';
+    return `<div class="rc-package ${isAnnual?'best':''}" onclick="purchaseRC('${pkg.identifier}')">
+      ${isAnnual?'<div style="font-size:.68rem;color:var(--gold2);font-weight:700;margin-bottom:.35rem">⭐ BEST VALUE — Save 40%</div>':''}
+      <div class="rc-pkg-name">${pkg.product.title}</div>
+      <div class="rc-pkg-price">${pkg.product.priceString}</div>
+      ${isAnnual?'<div class="rc-pkg-save">Only $6.67/mo billed annually</div>':''}
+    </div>`;
+  }).join('');
+}
+
+async function purchasePro() {
+  try {
+    if (typeof Purchases !== 'undefined') {
+      const offerings = await Purchases.getOfferings();
+      const pkg = offerings.current?.monthly || offerings.current?.availablePackages[0];
+      if (pkg) { const {customerInfo} = await Purchases.purchasePackage(pkg); applyProStatus(customerInfo); closeModal('pwModal'); toast('Welcome to Pro! ✦'); return; }
+    }
+    closeModal('pwModal'); S.isPro = true; updateProUI(); toast('Pro activated! ✦ (Demo mode)');
+  } catch(e) { if (!e.userCancelled) toast('Purchase error: ' + e.message); }
+}
+
+async function purchaseRC(id) {
+  try {
+    const offerings = await Purchases.getOfferings();
+    const pkg = offerings.current?.availablePackages.find(p=>p.identifier===id);
+    if (pkg) { const {customerInfo} = await Purchases.purchasePackage(pkg); applyProStatus(customerInfo); closeModal('pwModal'); toast('Welcome to Pro! ✦'); }
+  } catch(e) { if (!e.userCancelled) toast('Purchase error'); }
+}
+
+async function restorePurchases() {
+  try {
+    if (typeof Purchases !== 'undefined') { const info = await Purchases.restorePurchases(); applyProStatus(info); toast('Purchases restored!'); }
+    else toast('Connect RevenueCat to restore purchases');
+  } catch(e) { toast('Restore failed'); }
+}
+
+function applyProStatus(info) {
+  S.isPro = !!(info?.entitlements?.active?.pro);
+  updateProUI();
+}
+function updateProUI() {
+  const btn = document.getElementById('proBtn');
+  if (!btn) return;
+  if (S.isPro) { btn.textContent = '✦ Pro Active'; btn.classList.add('active-pro'); }
+  else { btn.textContent = '✦ Pro'; btn.classList.remove('active-pro'); }
+}
+
+// ── XP ──
+function awardXP(n, reason) {
+  if (n <= 0) return;
+  S.xp = Math.min(S.xp + n, S.XP_MAX);
+  updateXP();
+  showToast('+' + n + ' XP — ' + reason);
+  if (S.xp >= S.XP_MAX && !S.isPro) { S.isPro = true; updateProUI(); setTimeout(()=>showToast('🎉 10,000 XP — Pro unlocked free!'), 1000); }
+  if (S.currentUser) { S.currentUser.xp = S.xp; saveSession(S.currentUser); updateAvatarMenu(); }
+}
+function updateXP() {
+  const pct = (S.xp/S.XP_MAX*100).toFixed(1);
+  const xpV = document.getElementById('xpVal'); if(xpV) xpV.textContent = S.xp.toLocaleString();
+  const xpF = document.getElementById('xpFill'); if(xpF) xpF.style.width = pct + '%';
+  const pwx = document.getElementById('pwXP'); if(pwx) pwx.textContent = S.xp.toLocaleString();
+  const podx = document.getElementById('podXP'); if(podx) podx.textContent = S.xp.toLocaleString();
+  const mxp = document.getElementById('menuXp'); if(mxp) mxp.textContent = '⭐ ' + S.xp.toLocaleString() + ' XP';
+  const dashX = document.getElementById('dashXp'); if(dashX) dashX.textContent = '+' + S.xp.toLocaleString();
+}
+function showToast(m) {
+  const t = document.getElementById('xpToast'); t.textContent = m; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2800);
+}
+function toast(m) { showToast(m); }
+
+// ── NAVIGATION ──
+function switchPage(name, btn) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  const pg = document.getElementById('page-'+name); if(pg) pg.classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+function setBNav(btn) {
+  document.querySelectorAll('.bnav-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function showPaywall() { openModal('pwModal'); }
+
+// ── AUTH SESSION ──
+const AUTH_KEY = 'studium_v3_session';
+function getSession() {
+  try {
+    const raw = localStorage.getItem(AUTH_KEY); if(!raw) return null;
+    const s = JSON.parse(raw);
+    if (Date.now() > s.expiresAt) { localStorage.removeItem(AUTH_KEY); return null; }
+    return s;
+  } catch { return null; }
+}
+function saveSession(user) {
+  localStorage.setItem(AUTH_KEY, JSON.stringify({...user, expiresAt: Date.now()+30*24*60*60*1000}));
+}
+function clearSession() { localStorage.removeItem(AUTH_KEY); }
+function applySession(session) {
+  S.currentUser = session; S.xp = session.xp || 0; S.isPro = session.isPro || false;
+  updateAvatarMenu(); updateProUI();
+}
+function updateAvatarMenu() {
+  const u = S.currentUser; if (!u) return;
+  const initials = ((u.firstName||'')[0]+(u.lastName||'')[0]).toUpperCase()||'U';
+  const ab = document.getElementById('avatarBtn'); if(ab) ab.textContent = initials;
+  const mn = document.getElementById('menuName'); if(mn) mn.textContent = (u.firstName+' '+(u.lastName||'')).trim();
+  const me = document.getElementById('menuEmail'); if(me) me.textContent = u.email;
+  const mx = document.getElementById('menuXp'); if(mx) mx.textContent = '⭐ ' + S.xp.toLocaleString() + ' XP';
+}
+function signOut() {
+  closeAvatarMenu(); clearSession();
+  S.currentUser = null; S.xp = 0; S.isPro = false;
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('landing').style.display = 'flex';
+  window.scrollTo(0,0);
+}
+function toggleAvatarMenu() { document.getElementById('avatarMenu').classList.toggle('open'); }
+function closeAvatarMenu() { document.getElementById('avatarMenu').classList.remove('open'); }
+document.addEventListener('click', e => { const w = document.querySelector('.avatar-wrap'); if(w&&!w.contains(e.target)) closeAvatarMenu(); });
+
+// ── ENTER / LEAVE APP ──
+window.addEventListener('DOMContentLoaded', () => {
+  const session = getSession();
+  if (session) { applySession(session); enterApp(); }
+  else { showLanding(); }
+});
+function showLanding() {
+  document.getElementById('landing').style.display='flex';
+  document.getElementById('app').style.display='none';
+}
+function enterApp() {
+  document.getElementById('landing').style.display='none';
+  document.getElementById('app').style.display='flex';
+  document.getElementById('app').style.flexDirection='column';
+  initApp();
+}
+
+// ── AUTH MODAL ──
+function openAuth(tab='login') { clearAuthForms(); switchAuthTab(tab); openModal('authModal'); }
+function switchAuthTab(tab) {
+  ['loginForm','signupForm','forgotForm'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none'});
+  document.getElementById('verifyScreen').classList.remove('show');
+  document.getElementById('authHeader').style.display='block';
+  const tabs = document.querySelector('.auth-tabs'); if(tabs) tabs.style.display='flex';
+  if(tab==='login') { document.getElementById('loginForm').style.display='flex'; }
+  else if(tab==='signup') { document.getElementById('signupForm').style.display='flex'; }
+  else if(tab==='forgot') { document.getElementById('forgotForm').style.display='flex'; document.getElementById('authHeader').style.display='none'; if(tabs) tabs.style.display='none'; }
+  else if(tab==='verify') { document.getElementById('verifyScreen').classList.add('show'); document.getElementById('authHeader').style.display='none'; if(tabs) tabs.style.display='none'; setTimeout(()=>document.getElementById('otp0')?.focus(),100); }
+  const tl=document.getElementById('tabLogin'); const ts=document.getElementById('tabSignup');
+  if(tl) tl.classList.toggle('active',tab==='login');
+  if(ts) ts.classList.toggle('active',tab==='signup');
+  clearAuthMessages();
+}
+function clearAuthForms() {
+  ['loginEmail','loginPassword','signupFirst','signupLast','signupEmail','signupPassword','forgotEmail'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  for(let i=0;i<6;i++){const el=document.getElementById('otp'+i);if(el){el.value='';el.className='otp-input';}}
+  clearAuthMessages();
+  ['ps0','ps1','ps2','ps3'].forEach(id=>{const el=document.getElementById(id);if(el)el.className='pw-seg';});
+  const pl=document.getElementById('pwLabel');if(pl)pl.textContent='';
+}
+function clearAuthMessages() {
+  const er=document.getElementById('authError'); if(er){er.classList.remove('show');er.textContent='';}
+  const su=document.getElementById('authSuccess'); if(su){su.classList.remove('show');su.textContent='';}
+}
+function showAuthError(msg) { const e=document.getElementById('authError'); e.textContent=msg; e.classList.add('show'); document.getElementById('authSuccess').classList.remove('show'); }
+function showAuthSuccess(msg) { const e=document.getElementById('authSuccess'); e.textContent=msg; e.classList.add('show'); document.getElementById('authError').classList.remove('show'); }
+function checkPwStrength(pw) {
+  let score = 0;
+  if(pw.length>=8) score++; if(/[A-Z]/.test(pw)) score++; if(/[0-9]/.test(pw)) score++; if(/[^A-Za-z0-9]/.test(pw)) score++;
+  const lvl = ['','weak','fair','fair','strong'];
+  const lbl = ['','Weak','Fair','Good','Strong'];
+  const clr = ['','var(--rose2)','var(--gold2)','var(--gold2)','var(--jade2)'];
+  for(let i=0;i<4;i++){const el=document.getElementById('ps'+i);if(el)el.className='pw-seg '+(i<score?lvl[score]:'');}
+  const pl=document.getElementById('pwLabel');if(pl){pl.textContent=pw.length>0?lbl[score]:'';pl.style.color=clr[score];}
+  return score;
+}
+function isValidEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);}
+function hashPw(pw){let h=0;for(let i=0;i<pw.length;i++){h=(Math.imul(31,h)+pw.charCodeAt(i))|0;}return h.toString(36)+pw.length;}
+function getStoredUsers(){try{return JSON.parse(localStorage.getItem('studium_users')||'[]');}catch{return[];}}
+function simulateDelay(ms){return new Promise(r=>setTimeout(r,ms));}
+
+// Login
+async function doLogin() {
+  const email=document.getElementById('loginEmail').value.trim();
+  const password=document.getElementById('loginPassword').value;
+  if(!email){showAuthError('Please enter your email.');return;}
+  if(!isValidEmail(email)){showAuthError('Please enter a valid email.');return;}
+  if(!password){showAuthError('Please enter your password.');return;}
+  const btn=document.getElementById('loginBtn'); btn.disabled=true; btn.innerHTML='<span class="spinner"></span> Logging in...';
+  clearAuthMessages();
+  try {
+    await simulateDelay(800);
+    const users=getStoredUsers();
+    const user=users.find(u=>u.email.toLowerCase()===email.toLowerCase());
+    if(!user) throw new Error('No account found. Did you mean to sign up?');
+    if(user.password!==hashPw(password)) throw new Error('Incorrect password. Please try again.');
+    saveSession(user); applySession(user); closeModal('authModal'); enterApp();
+    toast('Welcome back, '+user.firstName+'! 👋');
+  } catch(e) { showAuthError(e.message); }
+  btn.disabled=false; btn.textContent='Log in →';
+}
+
+// Signup → email verification
+async function doSignup() {
+  const first=document.getElementById('signupFirst').value.trim();
+  const last=document.getElementById('signupLast').value.trim();
+  const email=document.getElementById('signupEmail').value.trim();
+  const password=document.getElementById('signupPassword').value;
+  const grade=document.getElementById('signupGrade').value;
+  if(!first){showAuthError('Please enter your first name.');return;}
+  if(!email||!isValidEmail(email)){showAuthError('Please enter a valid email.');return;}
+  if(!password||password.length<8){showAuthError('Password must be at least 8 characters.');return;}
+  const btn=document.getElementById('signupBtn'); btn.disabled=true; btn.innerHTML='<span class="spinner"></span> Creating account...';
+  clearAuthMessages();
+  try {
+    await simulateDelay(900);
+    const users=getStoredUsers();
+    if(users.find(u=>u.email.toLowerCase()===email.toLowerCase())) throw new Error('An account already exists with this email.');
+    S.pendingUser={id:'u_'+Date.now(),firstName:first,lastName:last,email,password:hashPw(password),grade,xp:0,isPro:false,createdAt:Date.now(),verified:false};
+    await sendVerificationEmail(email,first);
+    document.getElementById('verifyEmailDisplay').textContent=email;
+    switchAuthTab('verify'); startResendTimer();
+  } catch(e) { showAuthError(e.message); }
+  btn.disabled=false; btn.textContent='Create account →';
+}
+
+async function sendVerificationEmail(email, name) {
+  verifyCode = String(Math.floor(100000+Math.random()*900000));
+  // PRODUCTION — swap this block with your email service:
+  // Resend: POST https://api.resend.com/emails with your API key
+  // Firebase: user.sendEmailVerification()
+  // Supabase: built-in signUp handles it
+  console.log('[Studium Demo] Verification code:', verifyCode);
+  showToast('📬 Demo code: ' + verifyCode);
+  await simulateDelay(600);
+}
+
+function otpInput(e, idx) {
+  const val=e.target.value.replace(/\D/g,''); e.target.value=val?val[0]:'';
+  e.target.classList.toggle('filled',!!val); e.target.classList.remove('error');
+  if(e.inputType==='insertFromPaste'){const p=(e.data||val).replace(/\D/g,'').slice(0,6);if(p.length>=2){for(let i=0;i<6;i++){const inp=document.getElementById('otp'+i);inp.value=p[i]||'';inp.classList.toggle('filled',!!p[i]);}document.getElementById('otp5').focus();return;}}
+  if(val&&idx<5) document.getElementById('otp'+(idx+1)).focus();
+}
+function otpKey(e, idx) {
+  if(e.key==='Backspace'){const inp=document.getElementById('otp'+idx);if(!inp.value&&idx>0){const prev=document.getElementById('otp'+(idx-1));prev.focus();prev.value='';prev.classList.remove('filled');}}
+  if(e.key==='ArrowLeft'&&idx>0) document.getElementById('otp'+(idx-1)).focus();
+  if(e.key==='ArrowRight'&&idx<5) document.getElementById('otp'+(idx+1)).focus();
+  if(e.key==='Enter') verifyOTP();
+}
+async function verifyOTP() {
+  const entered=Array.from({length:6},(_,i)=>document.getElementById('otp'+i).value).join('');
+  if(entered.length<6){showAuthError('Please enter all 6 digits.');return;}
+  const btn=document.getElementById('verifyBtn'); btn.disabled=true; btn.innerHTML='<span class="spinner"></span> Verifying...';
+  await simulateDelay(700);
+  if(entered!==verifyCode) {
+    for(let i=0;i<6;i++){const inp=document.getElementById('otp'+i);inp.classList.add('error');setTimeout(()=>inp.classList.remove('error'),500);}
+    showAuthError('Incorrect code. Please try again.');
+    btn.disabled=false; btn.textContent='Verify email'; return;
+  }
+  const users=getStoredUsers(); const verifiedUser={...S.pendingUser,verified:true};
+  users.push(verifiedUser); localStorage.setItem('studium_users',JSON.stringify(users));
+  S.pendingUser=null; clearResendTimer();
+  saveSession(verifiedUser); applySession(verifiedUser); closeModal('authModal'); enterApp();
+  toast('Welcome to Studium, '+verifiedUser.firstName+'! 🎉');
+  btn.disabled=false; btn.textContent='Verify email';
+}
+async function resendOTP() {
+  const link=document.getElementById('resendLink'); if(link.classList.contains('disabled')) return;
+  if(!S.pendingUser) return; clearAuthMessages(); link.classList.add('disabled');
+  await sendVerificationEmail(S.pendingUser.email,S.pendingUser.firstName);
+  for(let i=0;i<6;i++){const inp=document.getElementById('otp'+i);inp.value='';inp.className='otp-input';}
+  document.getElementById('otp0').focus(); showAuthSuccess('New code sent!'); startResendTimer();
+}
+function startResendTimer() {
+  clearResendTimer(); resendCooldown=60;
+  const link=document.getElementById('resendLink'); const tw=document.getElementById('resendTimer'); const cnt=document.getElementById('timerCount');
+  if(link) link.classList.add('disabled'); if(tw) tw.style.display='inline'; if(cnt) cnt.textContent=resendCooldown;
+  resendTimerInt=setInterval(()=>{resendCooldown--;if(cnt) cnt.textContent=resendCooldown;if(resendCooldown<=0){clearResendTimer();if(link)link.classList.remove('disabled');if(tw)tw.style.display='none';}},1000);
+}
+function clearResendTimer(){if(resendTimerInt){clearInterval(resendTimerInt);resendTimerInt=null;}}
+function backToSignup(){clearResendTimer();S.pendingUser=null;switchAuthTab('signup');}
+async function doForgotPassword(){
+  const email=document.getElementById('forgotEmail').value.trim();
+  if(!email||!isValidEmail(email)){showAuthError('Please enter a valid email.');return;}
+  await simulateDelay(700); showAuthSuccess('Reset link sent to '+email+'. Check your inbox!');
+  setTimeout(()=>switchAuthTab('login'),2500);
+}
+function showForgotPassword(){switchAuthTab('forgot');}
+function openVerify(name){document.getElementById('verName').textContent='Upload your finished work for "'+name+'" — earn 25 XP.';openModal('verModal');}
+function completeVerify(){closeModal('verModal');awardXP(25,'Homework verified!');}
+
+// ── HOMEWORK HELPER ──
+function fakeHWUpload() {
+  const z=document.getElementById('hwZone'); z.classList.add('done');
+  document.getElementById('hwZoneIcon').textContent='✅';
+  document.getElementById('hwZoneTitle').textContent='problem_photo.jpg uploaded';
+  document.getElementById('hwZoneSub').textContent='Ready to analyze';
+  if(!document.getElementById('hwInput').value) document.getElementById('hwInput').value='Water drains from a conical tank (radius 5ft, height 10ft) at 2 ft³/min. How fast is the water level dropping when depth = 6ft?';
+}
+function handleHWDrop(e) {
+  e.preventDefault(); document.getElementById('hwZone').classList.remove('over');
+  const file=e.dataTransfer.files[0]; if(!file) return;
+  document.getElementById('hwZone').classList.add('done');
+  document.getElementById('hwZoneIcon').textContent='✅';
+  document.getElementById('hwZoneTitle').textContent=file.name+' uploaded';
+  document.getElementById('hwZoneSub').textContent='Ready to analyze';
+}
+function goHW(q,subj) { switchPage('hw',document.querySelectorAll('.nav-tab')[1]); document.getElementById('hwInput').value=q; }
+
+async function doBreakdown() {
+  const prob=document.getElementById('hwInput').value.trim();
+  if(!prob){toast('Please enter a problem first!');return;}
+  const subj=document.getElementById('hwSubject').value;
+  const diff=document.getElementById('hwDiff').value;
+  const name=S.currentUser?.firstName||'there';
+  const btn=document.getElementById('hwBtn'); btn.disabled=true; btn.innerHTML='<span class="spinner"></span> Reading your problem...';
+  document.getElementById('hwSteps').innerHTML='<div class="ai-thinking"><span class="spinner"></span>Analyzing your exact problem...</div>';
+  try {
+    const sys=`You are Studium AI, an expert tutor helping a student named ${name}.
+The student's confidence level: "${diff}"
+
+CRITICAL: Read the EXACT problem below carefully. Every step you write must reference the actual values, variables, and question from THIS specific problem. Do not give generic advice.
+
+Break it into 4–5 guided micro-steps that:
+- Reference exact numbers/variables from the problem (e.g. "the 5ft radius", "the 2 ft³/min rate")
+- Ask the student to DO something active at each step
+- Match the student's confidence level — adjust depth accordingly
+- DO NOT give away the answer — teach through guided discovery
+
+Return ONLY valid JSON (no markdown):
+{"subject":"specific subject","summary":"one sentence describing this exact problem","difficulty":"easy/medium/hard","steps":[{"title":"title referencing actual problem","instruction":"2-3 sentences guiding this specific step, referencing actual values from the problem","hint":"specific hint for THIS problem if stuck","concept":"concept being practiced"}]}`;
+    const raw=await callClaude(sys,'Subject: '+subj+'\n\nStudent\'s exact problem:\n"""\n'+prob+'\n"""',1000);
+    const data=JSON.parse(raw.replace(/```json|```/g,'').trim());
+    S.hwStepsData=data.steps;
+    renderHWSteps(data);
+    document.getElementById('hwVerify').style.display='block';
+    awardXP(10,'Homework breakdown started');
+  } catch(e) {
+    const fallback={subject:subj,summary:'Step through this problem systematically.',difficulty:'medium',steps:[
+      {title:'Extract all given information',instruction:'Read your problem word by word. Write down every piece of information explicitly stated — numbers, rates, constraints. Then clearly state what you are being asked to find.',hint:'Look for "given", numbers with units, and the final question.',concept:'Problem comprehension'},
+      {title:'Identify the mathematical approach',instruction:'Based on your knowns and unknowns, what type of problem is this? Which formula, theorem, or principle applies? Write out the general form before substituting.',hint:'Think about the subject area — what techniques does this problem type call for?',concept:'Strategy selection'},
+      {title:'Set up the equation',instruction:'Write your formula or setup. Substitute your known values carefully, one at a time. Show all steps — no mental shortcuts.',hint:'Label each substitution clearly.',concept:'Mathematical setup'},
+      {title:'Solve step by step',instruction:'Work through the algebra or reasoning methodically. If you get stuck, go back and check your setup. Show every line of work.',hint:'Check each arithmetic step before moving on.',concept:'Execution'},
+      {title:'Verify your answer',instruction:'Does your answer make physical/logical sense? Check the units, the sign, and the magnitude. Try substituting back into the original to confirm.',hint:'Plug your answer in and see if it satisfies the original equation.',concept:'Verification'}
+    ]};
+    S.hwStepsData=fallback.steps; renderHWSteps(fallback);
+    document.getElementById('hwVerify').style.display='block'; awardXP(10,'Homework breakdown started');
+  }
+  btn.disabled=false; btn.textContent='Break it down ✦';
+}
+
+function renderHWSteps(data) {
+  const area=document.getElementById('hwSteps');
+  const diffColor=data.difficulty==='hard'?'var(--rose2)':data.difficulty==='easy'?'var(--jade2)':'var(--gold2)';
+  area.innerHTML=`<div class="ai-bubble" style="margin-bottom:1rem">
+    <div class="ai-lbl"><span class="ai-dot"></span>Studium AI · ${data.subject} · <span style="color:${diffColor};font-size:.7rem">${(data.difficulty||'').toUpperCase()}</span></div>
+    <p>${data.summary}</p>
+  </div><div class="steps-stack" id="stepsStack"></div>`;
+  const stack=document.getElementById('stepsStack');
+  data.steps.forEach((st,i)=>{
+    const div=document.createElement('div');
+    div.className='step-item '+(i===0?'s-active':'s-locked');
+    div.id='si-'+i;
+    div.innerHTML=`<div class="step-head"><div class="step-num">${i+1}</div><div class="step-title-t">${st.title}</div><div style="font-size:.68rem;color:var(--t4);margin-left:auto">${st.concept}</div></div>
+      <div class="step-body">${st.instruction}</div>
+      <div class="step-row"><input class="step-inp" id="sinp-${i}" type="text" placeholder="Your work / reasoning here..." ${i>0?'disabled':''} onkeydown="if(event.key==='Enter')checkStep(${i})"><button class="btn" onclick="showHint(${i})" title="Hint">💡</button><button class="btn prim" id="sbtn-${i}" onclick="checkStep(${i})">Check</button></div>
+      <div id="sfb-${i}"></div>`;
+    stack.appendChild(div);
+  });
+}
+
+async function checkStep(i) {
+  const val=document.getElementById('sinp-'+i)?.value.trim(); if(!val) return;
+  const btn=document.getElementById('sbtn-'+i); btn.disabled=true; btn.innerHTML='<span class="spinner"></span>';
+  const step=S.hwStepsData[i]; const prob=document.getElementById('hwInput').value.trim();
+  try {
+    const sys=`You are an expert tutor evaluating a student's work on one specific step of a homework problem.
+
+Original problem: """${prob}"""
+This step asked the student to: "${step.instruction}"
+Underlying concept: ${step.concept}
+
+Evaluate their response for THIS specific problem and THIS specific step:
+- Reference their actual words in your feedback
+- Be encouraging — accept correct reasoning even if imprecisely worded
+- If wrong, pinpoint exactly what's incorrect about THEIR specific answer
+- Give a concrete next nudge specific to this problem
+
+Return ONLY JSON (no markdown): {"ok":true/false,"feedback":"1-2 sentences referencing their actual answer","next":"specific next step hint for this problem"}`;
+    const raw=await callClaude(sys,'Student answer: '+val,300);
+    const res=JSON.parse(raw.replace(/```json|```/g,'').trim());
+    const fb=document.getElementById('sfb-'+i);
+    if(res.ok){
+      fb.innerHTML='<div class="step-fb ok">✓ '+res.feedback+'</div>';
+      document.getElementById('si-'+i).className='step-item s-done'; awardXP(8,'Step '+(i+1)+' correct');
+      if(i+1<S.hwStepsData.length){
+        const next=document.getElementById('si-'+(i+1)); next.className='step-item s-active';
+        const ninp=document.getElementById('sinp-'+(i+1)); ninp.disabled=false; ninp.focus();
+        if(res.next) fb.innerHTML+='<div class="step-fb hint" style="margin-top:4px">Next: '+res.next+'</div>';
+      } else {
+        document.getElementById('stepsStack').insertAdjacentHTML('beforeend','<div class="ai-bubble" style="border-color:rgba(21,122,88,.3)"><div class="ai-lbl" style="color:var(--jade2)"><span style="background:var(--jade2)" class="ai-dot"></span>Complete!</div><p>🎉 You solved the entire problem step by step! Upload your written work below to verify and earn your bonus XP.</p></div>');
+        awardXP(15,'Full problem solved!');
+      }
+    } else {
+      fb.innerHTML='<div class="step-fb err">✗ '+res.feedback+(res.next?'<br><em style="opacity:.75;font-size:.78rem">'+res.next+'</em>':'')+'</div>';
+      awardXP(2,'Homework attempted');
+    }
+  } catch { document.getElementById('sfb-'+i).innerHTML='<div class="step-fb hint">💡 '+step.hint+'</div>'; }
+  btn.disabled=false; btn.textContent='Check';
+}
+function showHint(i){document.getElementById('sfb-'+i).innerHTML='<div class="step-fb hint">💡 '+S.hwStepsData[i].hint+'</div>';}
+
+// ── STUDY TOOLS ──
+function switchStudy(mode,btn){
+  ['quiz','lesson','fc','pod','upload'].forEach(m=>{const el=document.getElementById('sm-'+m);if(el)el.style.display=m===mode?'block':'none';});
+  document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('on')); if(btn) btn.classList.add('on');
+}
+function goStudy(mode,topic){
+  switchPage('study',document.querySelectorAll('.nav-tab')[2]);
+  switchStudy(mode,null); document.querySelectorAll('.tbtn').forEach((b,i)=>{b.classList.remove('on');if(['quiz','lesson','fc'].indexOf(mode)===i) b.classList.add('on');});
+  if(mode==='quiz'){document.getElementById('qTopicInput').value=topic;genQuiz();}
+  else if(mode==='lesson'){document.getElementById('lTopic').value=topic;genLesson();}
+}
+
+// QUIZ
+async function genQuiz(){
+  const topic=document.getElementById('qTopicInput').value.trim()||'AP Chemistry — Thermodynamics';
+  const diff=document.getElementById('qDiff').value; const count=parseInt(document.getElementById('qCount').value);
+  const name=S.currentUser?.firstName||'Student';
+  document.getElementById('qArea').innerHTML='<div class="ai-thinking"><span class="spinner"></span>Generating '+count+' questions specifically on "'+topic+'"...</div>';
+  document.getElementById('qScoreBox').style.display='none';
+  S.quizQs=[];S.quizIdx=0;S.quizCorrect=0;S.quizAnswered=0;
+  try {
+    const sys=`You are Studium AI generating a personalized quiz for ${name}.
+
+Generate EXACTLY ${count} multiple-choice questions on the SPECIFIC topic: "${topic}"
+
+Requirements:
+- Questions must test the actual content of this exact topic — not generic overview questions
+- Style: ${diff}
+- For AP topics: mirror real College Board AP exam question style, terminology, and rigor
+- For college topics: use university-level introductory course rigor
+- Each question must be unambiguous with exactly one best answer
+- Include a mix: some conceptual, some application, some analysis-level
+- The explanation must explain WHY the correct answer is right AND briefly why wrong answers are wrong
+
+Return ONLY valid JSON (no markdown, no preamble):
+{"questions":[{"q":"full question text","opts":["A. option text","B. option text","C. option text","D. option text"],"ans":0,"expl":"Why A is correct AND why the others are wrong (2-3 sentences)"}]}`;
+    const raw=await callClaude(sys,'Topic: '+topic,1400);
+    const data=JSON.parse(raw.replace(/```json|```/g,'').trim());
+    S.quizQs=data.questions; renderQuizQ(0); awardXP(5,'Quiz generated');
+  } catch {
+    S.quizQs=[{q:'Which equation defines Gibbs free energy?',opts:['A. ΔG = ΔH + TΔS','B. ΔG = ΔH − TΔS','C. ΔG = ΔU − PV','D. ΔG = ΔH − T/ΔS'],ans:1,expl:'ΔG = ΔH − TΔS is correct. The other options incorrectly add instead of subtract (A), confuse it with internal energy (C), or divide instead of multiply by T (D).'},{q:'A reaction is spontaneous at all temperatures when:',opts:['A. ΔH > 0 and ΔS > 0','B. ΔH < 0 and ΔS < 0','C. ΔH < 0 and ΔS > 0','D. ΔH > 0 and ΔS < 0'],ans:2,expl:'When ΔH < 0 and ΔS > 0, ΔG = ΔH − TΔS is always negative regardless of temperature. A is only spontaneous at high T; B only at low T; D is never spontaneous.'},{q:'At equilibrium, ΔG equals:',opts:['A. ΔH','B. TΔS','C. ΔH − TΔS','D. Zero'],ans:3,expl:'At equilibrium there is no net driving force, so ΔG = 0. The system has reached the lowest free energy state accessible under the given conditions.'},{q:'Which process results in an increase in entropy?',opts:['A. Freezing of liquid water','B. Condensation of steam','C. Sublimation of dry ice','D. Crystallization from solution'],ans:2,expl:'Sublimation converts solid CO₂ to gas, greatly increasing disorder. All other options convert higher-entropy states to lower-entropy states.'}].slice(0,count);
+    renderQuizQ(0);
+  }
+}
+function renderQuizQ(idx){
+  const area=document.getElementById('qArea'); if(idx>=S.quizQs.length){showQuizResults();return;}
+  const q=S.quizQs[idx]; const pct=(idx/S.quizQs.length*100).toFixed(0);
+  area.innerHTML=`<div class="qwrap"><div class="q-prog"><div class="q-prog-fill" style="width:${pct}%"></div></div>
+    <div style="font-size:.76rem;color:var(--t4);margin-bottom:.75rem">Question ${idx+1} of ${S.quizQs.length} · +15 XP per correct</div>
+    <div class="q-text">${q.q}</div>
+    <div class="q-opts">${q.opts.map((o,i)=>`<button class="q-opt" id="qo-${i}" onclick="answerQ(${idx},${i})"><span class="opt-ltr">${'ABCD'[i]}</span>${o.replace(/^[A-D]\.\s*/,'')}</button>`).join('')}</div>
+    <div id="qexpl" style="display:none" class="q-expl"></div>
+    <div id="qnext" style="display:none;margin-top:1rem;text-align:right"><button class="btn prim" onclick="renderQuizQ(${idx+1})">${idx+1<S.quizQs.length?'Next →':'See Results'}</button></div>
+  </div>`;
+}
+function answerQ(qIdx,chosen){
+  const q=S.quizQs[qIdx]; const correct=chosen===q.ans;
+  document.querySelectorAll('.q-opt').forEach((b,i)=>{b.disabled=true;if(i===q.ans)b.classList.add('correct');else if(i===chosen&&!correct)b.classList.add('wrong');});
+  const expl=document.getElementById('qexpl'); expl.style.display='block';
+  expl.style.borderLeft=`3px solid ${correct?'var(--jade)':'var(--rose)'}`;
+  expl.textContent=(correct?'✓ Correct! ':'✗ Correct answer: '+['A','B','C','D'][q.ans]+'. ')+q.expl;
+  document.getElementById('qnext').style.display='block';
+  S.quizAnswered++;if(correct){S.quizCorrect++;awardXP(15,'Correct!');}else awardXP(3,'Attempted');
+}
+function showQuizResults(){
+  const pct=Math.round(S.quizCorrect/S.quizAnswered*100);
+  const g=pct>=90?'🎉 Excellent! AP exam ready.':pct>=75?'💪 Good work! Keep reviewing.':pct>=60?'📚 Keep practicing.':'🔁 Review this material again.';
+  document.getElementById('qArea').innerHTML=`<div class="card card-p text-center" style="max-width:500px"><div style="font-family:'Syne',sans-serif;font-size:4rem;font-weight:800;color:var(--gold2)">${S.quizCorrect}/${S.quizAnswered}</div><div style="font-size:1.1rem;color:var(--t2);margin:.5rem 0 1.5rem">${g} · ${pct}%</div><div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap"><button class="btn prim" onclick="genQuiz()">Try Again ↺</button><button class="btn" onclick="switchStudy('lesson',document.querySelectorAll('.tbtn')[1]);document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('on'));document.querySelectorAll('.tbtn')[1].classList.add('on')">Review as Lesson</button></div></div>`;
+  const box=document.getElementById('qScoreBox'); box.style.display='block';
+  document.getElementById('qScoreNum').textContent=S.quizCorrect+'/'+S.quizAnswered;
+  document.getElementById('qScoreSub').textContent=pct+'% — '+g;
+  document.getElementById('qXpEarned').textContent='⭐ +'+(S.quizCorrect*15+S.quizAnswered*3)+' XP earned';
+}
+
+// LESSON
+async function genLesson(){
+  const topic=document.getElementById('lTopic').value.trim()||'AP Chemistry — Thermodynamics';
+  const style=document.getElementById('lStyle').value; const depth=document.getElementById('lDepth').value;
+  const name=S.currentUser?.firstName||'you';
+  document.getElementById('lArea').innerHTML='<div class="ai-thinking"><span class="spinner"></span>Generating lesson on "'+topic+'"...</div>';
+  const depthTok={'Quick':600,'Full':1000,'Deep':1400}; const tok=depthTok[Object.keys(depthTok).find(k=>depth.startsWith(k))]||1000;
+  try {
+    const sys=`You are Studium AI, a world-class tutor teaching ${name} about a very specific topic.
+
+Topic: "${topic}"
+Teaching style: ${style}
+Depth: ${depth}
+
+Your lesson must:
+- Be SPECIFICALLY about this exact topic — reference real key concepts, formulas, theorems, events, or people that ARE part of this topic
+- For AP topics: use exact College Board terminology, Big Ideas, and align with the AP Course Description
+- For college topics: match the depth of a top-university introductory course
+- Apply the teaching style requested throughout
+- Give at least 2 concrete, specific examples (not generic placeholders)
+- For math/science: include the actual formula(s) in a callout box
+- For history/humanities: include a specific primary source reference or key quote/event
+
+Format using ONLY this HTML:
+- <h3> for section headings (3-5 sections)
+- <p> for flowing prose paragraphs (no bullet lists)
+- <strong> for key terms
+- <em> for emphasis
+- <div class="callout"><div class="callout-label">LABEL</div>content</div> for formulas, key facts, memory tricks, examples
+- <code> for equations or code
+
+Write like a gifted teacher who deeply loves this subject.`;
+    const html=await callClaude(sys,'Teach: '+topic,tok);
+    const lessonStyle=`<style>.lesson-wrap h3{font-family:'Syne',sans-serif;font-size:1.18rem;font-weight:700;color:var(--t0);margin:1.5rem 0 .55rem}.lesson-wrap p{font-size:.89rem;color:var(--t1);line-height:1.88;margin-bottom:.85rem}.lesson-wrap strong{color:var(--t0);font-weight:600}.lesson-wrap em{color:var(--ice);font-style:italic}.callout{background:rgba(41,98,240,.07);border-left:3px solid var(--azure);padding:.9rem 1.1rem;border-radius:0 var(--r1) var(--r1) 0;margin:1.25rem 0}.callout-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.6px;color:var(--azure);margin-bottom:.35rem;font-weight:600}.lesson-wrap code{font-family:monospace;font-size:1rem;color:var(--frost)}</style>`;
+    document.getElementById('lArea').innerHTML=`${lessonStyle}<div style="font-size:.68rem;text-transform:uppercase;letter-spacing:.6px;color:var(--azure);margin-bottom:.5rem;font-weight:600">${topic}</div><div class="lesson-wrap">${html}</div><div class="divider"></div><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn succ" onclick="awardXP(10,'Lesson completed')">✓ Got it</button><button class="btn" onclick="genLesson()">🔁 Different approach</button><button class="btn" onclick="document.getElementById('qTopicInput').value='${topic.substring(0,40)}';switchStudy('quiz',document.querySelectorAll('.tbtn')[0]);document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('on'));document.querySelectorAll('.tbtn')[0].classList.add('on');genQuiz()">→ Quiz me on this</button></div>`;
+    awardXP(10,'Lesson completed');
+  } catch { document.getElementById('lArea').innerHTML='<div style="color:var(--rose2);padding:1rem">⚠️ Could not generate lesson — please try again.</div>'; }
+}
+
+// FLASHCARDS
+async function genFC(){
+  const topic=document.getElementById('fcTopic').value.trim()||'AP Chemistry — Thermodynamics';
+  const count=parseInt(document.getElementById('fcCount').value);
+  document.getElementById('fcArea').innerHTML='<div class="ai-thinking"><span class="spinner"></span>Generating '+count+' flashcards for "'+topic+'"...</div>';
+  S.fcIdx=0;S.fcFlipped=false;S.fcR={hard:0,ok:0,easy:0};
+  try {
+    const sys=`Create exactly ${count} study flashcards for a student on this specific topic: "${topic}"
+
+Each flashcard must:
+- Cover a specific, testable term or concept that IS part of this exact topic
+- For AP topics: focus on terms and concepts that appear on real College Board AP exams
+- For college topics: focus on core concepts from university introductory courses
+- Have an accurate, precise definition that includes WHY it matters or HOW it connects
+
+Return ONLY valid JSON (no markdown):
+{"cards":[{"term":"precise term or concept","def":"accurate definition + why it matters or a memory hook (2-3 sentences)"}]}`;
+    const raw=await callClaude(sys,'Flashcards for: '+topic,1000);
+    const data=JSON.parse(raw.replace(/```json|```/g,'').trim());
+    S.fcCards=data.cards; renderFC(); awardXP(10,'Flashcards generated');
+  } catch {
+    S.fcCards=[{term:'Gibbs Free Energy (ΔG)',def:'ΔG = ΔH − TΔS. Predicts spontaneity: negative ΔG = spontaneous. Measures maximum useful work a system can do.'},{term:'Enthalpy (ΔH)',def:'Heat content at constant pressure. ΔH < 0 = exothermic; ΔH > 0 = endothermic. Measured in kJ/mol.'},{term:'Entropy (ΔS)',def:'Measure of disorder/randomness in a system. Natural processes tend toward higher entropy. Units: J/(mol·K).'},{term:'Spontaneous Reaction',def:'Occurs without continuous external energy input. Determined by ΔG < 0, NOT by speed of reaction.'},{term:"Hess's Law",def:'Total enthalpy change is path-independent. Sum ΔH values of individual steps to find overall ΔH.'},{term:'Standard State',def:'25°C (298 K), 1 atm, 1 M concentration. Reference conditions for tabulated thermodynamic values.'},{term:'Calorimetry',def:'Measuring heat flow using q = mcΔT (specific heat) or q = CΔT (calorimeter constant).'},{term:'Bond Enthalpy',def:'Energy to break 1 mol of bonds in gas phase. ΔH_rxn ≈ Σ(bonds broken) − Σ(bonds formed).'}].slice(0,count);
+    renderFC();
+  }
+}
+function renderFC(){
+  const area=document.getElementById('fcArea'); if(!S.fcCards.length) return;
+  const card=S.fcCards[S.fcIdx];
+  area.innerHTML=`<div style="font-size:.76rem;color:var(--t4);margin-bottom:.75rem;text-align:center">Card ${S.fcIdx+1} of ${S.fcCards.length} — click to flip</div>
+    <div class="fc-scene" onclick="flipFC()"><div class="fc-card ${S.fcFlipped?'flipped':''}" id="fcCard">
+      <div class="fc-face fc-front"><div class="fc-lbl">Term</div><div class="fc-term">${card.term}</div></div>
+      <div class="fc-face fc-back"><div class="fc-lbl">Definition</div><div class="fc-def">${card.def}</div></div>
+    </div></div>
+    <div class="fc-btns"><button class="btn danger" onclick="rateFC('hard')">😬 Hard</button><button class="btn" style="border-color:var(--gold);color:var(--gold2)" onclick="rateFC('ok')">😐 OK</button><button class="btn succ" onclick="rateFC('easy')">😊 Easy</button></div>`;
+  const pn=document.getElementById('fcProgNum'); if(pn) pn.textContent=(S.fcIdx+1)+' / '+S.fcCards.length;
+  const rt=document.getElementById('fcRatings'); if(rt) rt.textContent='Easy: '+S.fcR.easy+' · OK: '+S.fcR.ok+' · Hard: '+S.fcR.hard;
+}
+function flipFC(){S.fcFlipped=!S.fcFlipped;const c=document.getElementById('fcCard');if(c)c.classList.toggle('flipped',S.fcFlipped);}
+function rateFC(r){
+  S.fcR[r]++; const xpM={hard:5,ok:8,easy:12}; awardXP(xpM[r],'Flashcard reviewed');
+  S.fcIdx++; S.fcFlipped=false;
+  if(S.fcIdx>=S.fcCards.length){
+    document.getElementById('fcArea').innerHTML=`<div class="card card-p text-center" style="max-width:500px;padding:3rem"><div style="font-size:2.5rem;margin-bottom:1rem">🎉</div><div style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:.5rem">Deck complete!</div><div style="font-size:.84rem;color:var(--t2);margin-bottom:1.5rem">Easy: ${S.fcR.easy} · OK: ${S.fcR.ok} · Hard: ${S.fcR.hard}</div><button class="btn prim" onclick="S.fcIdx=0;S.fcFlipped=false;renderFC()">Go again ↺</button></div>`;
+  } else renderFC();
+}
+async function processNotes(mode){
+  const text=document.getElementById('notesText').value.trim(); if(!text){toast('Please add notes first!');return;}
+  const topic=(document.getElementById('notesClass').value+' — '+document.getElementById('notesUnit').value).trim();
+  awardXP(20,'Notes uploaded'); switchStudy(mode,null);
+  document.querySelectorAll('.tbtn').forEach((b,i)=>{b.classList.remove('on');if(['quiz','lesson','fc'].indexOf(mode)===i) b.classList.add('on');});
+  if(mode==='quiz'){document.getElementById('qTopicInput').value=topic;await genQuiz();}
+  else if(mode==='lesson'){document.getElementById('lTopic').value=topic;await genLesson();}
+  else if(mode==='fc'){document.getElementById('fcTopic').value=topic;await genFC();}
+}
+function fakeNotesUpload(){
+  const z=document.getElementById('notesZone'); z.classList.add('done');
+  document.getElementById('notesIcon').textContent='✅';
+  document.getElementById('notesTitle').textContent='thermodynamics_notes.pdf uploaded';
+  document.getElementById('notesSub').textContent='4 pages · ready to process';
+  document.getElementById('notesText').value='AP Chemistry Unit 5 — Thermodynamics\nΔG = ΔH − TΔS (Gibbs Free Energy)\nNegative ΔG = spontaneous\nExothermic: ΔH < 0\nEndothermic: ΔH > 0\nEntropy = disorder\nHess\'s Law: enthalpy is path-independent\nBond enthalpies: ΔH = Σ(broken) − Σ(formed)';
+  awardXP(20,'Notes uploaded');
+}
+
+// PODCAST DEMO
+function togglePod(){
+  S.podPlaying=!S.podPlaying; const btn=document.getElementById('podBtn'); if(btn) btn.textContent=S.podPlaying?'⏸':'▶';
+  const bars=document.querySelectorAll('#podWave .pod-bar');
+  if(S.podPlaying){bars.forEach((b,i)=>{if(i<bars.length*.45)b.classList.add('active');});S.podInt=setInterval(()=>{S.podSec=Math.min(S.podSec+1,522);const pct=S.podSec/522*100;const sc=document.getElementById('podScrub');const t=document.getElementById('podTime');if(sc)sc.value=pct;if(t)t.textContent=Math.floor(S.podSec/60)+':'+String(S.podSec%60).padStart(2,'0')+' / 8:42';if(S.podSec>=522){S.podPlaying=false;clearInterval(S.podInt);if(btn)btn.textContent='▶';bars.forEach(b=>b.classList.remove('active'));}},1000);awardXP(5,'Podcast listening');}
+  else{clearInterval(S.podInt);bars.forEach(b=>b.classList.remove('active'));}
+}
+function initPodWave(){const w=document.getElementById('podWave');if(!w)return;w.innerHTML='';for(let i=0;i<52;i++){const b=document.createElement('div');b.className='pod-bar';b.style.cssText=`height:${12+Math.random()*34}px;flex:1;animation-delay:${(Math.random()*1.5).toFixed(2)}s`;w.appendChild(b);}}
+
+// ── MOCK EXAMS ──
+const MOCK_EXAMS = [
+  {id:'apchem',name:'AP Chemistry',level:'AP',sections:[{name:'Multiple Choice',count:60,time:90,type:'mcq'},{name:'Free Response',count:7,time:105,type:'frq'}],apScale:{90:'5',75:'4',55:'3',35:'2',0:'1'}},
+  {id:'apcalcbc',name:'AP Calculus BC',level:'AP',sections:[{name:'Multiple Choice (No Calc)',count:30,time:60,type:'mcq'},{name:'Multiple Choice (Calc)',count:15,time:45,type:'mcq'},{name:'Free Response',count:6,time:90,type:'frq'}],apScale:{70:'5',55:'4',40:'3',25:'2',0:'1'}},
+  {id:'apushistory',name:'AP US History',level:'AP',sections:[{name:'Multiple Choice',count:55,time:55,type:'mcq'},{name:'Short Answer',count:4,time:40,type:'sa'},{name:'Document-Based Q',count:1,time:60,type:'dbq'},{name:'Long Essay',count:1,time:40,type:'leq'}],apScale:{75:'5',60:'4',45:'3',28:'2',0:'1'}},
+  {id:'apbio',name:'AP Biology',level:'AP',sections:[{name:'Multiple Choice',count:60,time:90,type:'mcq'},{name:'Free Response',count:6,time:90,type:'frq'}],apScale:{85:'5',70:'4',50:'3',32:'2',0:'1'}},
+  {id:'apeng',name:'AP English Language',level:'AP',sections:[{name:'Multiple Choice',count:45,time:60,type:'mcq'},{name:'Synthesis Essay',count:1,time:40,type:'essay'},{name:'Rhetorical Analysis',count:1,time:40,type:'essay'},{name:'Argument Essay',count:1,time:40,type:'essay'}],apScale:{72:'5',58:'4',44:'3',28:'2',0:'1'}},
+  {id:'apstats',name:'AP Statistics',level:'AP',sections:[{name:'Multiple Choice',count:40,time:90,type:'mcq'},{name:'Free Response',count:6,time:90,type:'frq'}],apScale:{70:'5',55:'4',40:'3',25:'2',0:'1'}},
+  {id:'apphys1',name:'AP Physics 1',level:'AP',sections:[{name:'Multiple Choice',count:50,time:90,type:'mcq'},{name:'Free Response',count:5,time:90,type:'frq'}],apScale:{70:'5',55:'4',38:'3',24:'2',0:'1'}},
+  {id:'appsy',name:'AP Psychology',level:'AP',sections:[{name:'Multiple Choice',count:100,time:70,type:'mcq'},{name:'Free Response',count:2,time:50,type:'frq'}],apScale:{113:'5',93:'4',74:'3',54:'2',0:'1'}},
+  {id:'satmath',name:'SAT Math',level:'SAT',sections:[{name:'Module 1',count:22,time:35,type:'mcq'},{name:'Module 2',count:22,time:35,type:'mcq'}],apScale:{}},
+  {id:'apcsp',name:'AP Computer Science Principles',level:'AP',sections:[{name:'Multiple Choice',count:70,time:120,type:'mcq'},{name:'Create PT',count:1,time:12*60,type:'project'}],apScale:{72:'5',58:'4',44:'3',28:'2',0:'1'}},
+];
+
+function renderExamGrid(){
+  const grid=document.getElementById('examGrid'); if(!grid) return;
+  grid.innerHTML=MOCK_EXAMS.map(ex=>`
+    <div class="lib-card" onclick="startMockExam('${ex.id}')">
+      <div class="lib-lv"><span class="${ex.level==='AP'?'lv-ap':ex.level==='SAT'?'lv-hon':'lv-std'}">${ex.level}</span><span class="mock-badge">📋 Mock Exam</span></div>
+      <h3>${ex.name}</h3>
+      <div class="lib-desc">${ex.sections.length} sections · ${ex.sections.reduce((a,s)=>a+s.count,0)} questions · ${Math.round(ex.sections.reduce((a,s)=>a+s.time,0)/60*10)/10} hours</div>
+      <div class="uchips">${ex.sections.map(s=>`<span class="uchip">${s.name}</span>`).join('')}</div>
+    </div>`).join('');
+}
+
+async function startMockExam(examId){
+  const exam = typeof examId==='string' ? MOCK_EXAMS.find(e=>e.id===examId||e.name===examId) : null;
+  if(!exam){toast('Exam not found');return;}
+  S.examCourse=exam; S.examQs=[]; S.examIdx=0; S.examCorrect=0; S.examAnswered=[];
+  switchPage('exam',document.querySelectorAll('.nav-tab')[3]);
+  document.getElementById('examSelectView').style.display='none';
+  document.getElementById('examResultView').style.display='none';
+  document.getElementById('examActiveView').style.display='block';
+  document.getElementById('examTitle').textContent=exam.name+' — Full Practice Exam';
+  const sec=exam.sections[0];
+  document.getElementById('examSubtitle').textContent='Section 1: '+sec.name+' · '+sec.count+' questions · '+sec.time+' minutes';
+  document.getElementById('examQArea').innerHTML='<div class="ai-thinking"><span class="spinner"></span>Generating your '+exam.name+' mock exam...</div>';
+  startExamTimer(sec.time*60);
+  try {
+    const sys=`You are Studium AI generating a full-length mock exam for ${exam.name}.
+
+Generate exactly 20 multiple-choice questions (we sample from a full bank) that:
+- Mirror the EXACT style, format, and difficulty of the real ${exam.name} exam
+- Cover different units/topics proportionally (breadth over depth)
+- Include the same types of questions (stimulus-based, calculation, concept) as the real exam
+- Use the exact terminology from the official College Board course description
+- Are genuinely challenging and realistic
+
+Return ONLY valid JSON:
+{"questions":[{"q":"question text","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":0,"expl":"explanation (2-3 sentences)","topic":"unit or topic this tests"}]}`;
+    const raw=await callClaude(sys,'Generate 20 mock exam questions for: '+exam.name,1800);
+    const data=JSON.parse(raw.replace(/```json|```/g,'').trim());
+    S.examQs=data.questions; renderExamQ(0);
+  } catch {
+    // Fallback with chemistry questions
+    S.examQs=[
+      {q:'Which of the following best describes an endothermic reaction?',opts:['A. ΔH < 0','B. The surroundings increase in temperature','C. Energy is absorbed from the surroundings','D. Bond formation releases more energy than bond breaking'],ans:2,expl:'Endothermic reactions absorb energy FROM the surroundings, making ΔH positive. The surroundings cool down, not heat up.',topic:'Thermodynamics'},
+      {q:'At constant temperature and pressure, which condition guarantees a spontaneous reaction?',opts:['A. ΔH < 0','B. ΔS > 0','C. ΔG < 0','D. ΔH < 0 and ΔS > 0'],ans:2,expl:'ΔG < 0 is the definitive criterion for spontaneity. The other conditions may contribute but are not sufficient alone.',topic:'Thermodynamics'},
+      {q:'When the concentration of a reactant is doubled and the reaction rate quadruples, the order with respect to that reactant is:',opts:['A. Zero order','B. First order','C. Second order','D. Third order'],ans:2,expl:'Rate ∝ [A]^n. If doubling [A] quadruples the rate: 2^n = 4, so n = 2 (second order).',topic:'Kinetics'},
+      {q:'Which of the following has the highest lattice energy?',opts:['A. NaCl','B. MgO','C. KBr','D. CsI'],ans:1,expl:'Lattice energy increases with higher charges and smaller ionic radii. Mg²⁺ and O²⁻ have 2+ and 2− charges and are small, giving MgO the highest lattice energy.',topic:'Bonding'},
+    ].concat(Array.from({length:16},(_,i)=>({q:`Practice question ${i+5}: Which of the following correctly describes the ${['equilibrium constant','electronegativity','bond polarity','oxidation state','half-life','activation energy','intermolecular forces','periodic trends','Le Chatelier\'s Principle','acid-base behavior','colligative properties','electrochemistry','nuclear chemistry','organic chemistry','solution chemistry','gas laws'][i%16]}?`,opts:['A. Option A — partially correct','B. Option B — the correct answer','C. Option C — common misconception','D. Option D — incorrect'],ans:1,expl:'Option B correctly describes the concept. The others contain common misconceptions or incorrect details.',topic:'General Chemistry'})));
+    renderExamQ(0);
+  }
+}
+
+function renderExamQ(idx){
+  if(idx>=S.examQs.length){endExam();return;}
+  const q=S.examQs[idx]; const total=S.examQs.length;
+  document.getElementById('examQNum').textContent='Question '+(idx+1)+' of '+total;
+  document.getElementById('examScore').textContent=S.examCorrect+' correct';
+  document.getElementById('examProgress').textContent=Math.round(idx/total*100)+'%';
+  document.getElementById('examNextBtn').textContent=idx+1<total?'Next →':'Finish Exam';
+  document.getElementById('examPrevBtn').style.display=idx>0?'block':'none';
+  const answered=S.examAnswered[idx];
+  document.getElementById('examQArea').innerHTML=`
+    <div style="font-size:.74rem;color:var(--t4);margin-bottom:.5rem">Topic: ${q.topic||'General'}</div>
+    <div class="q-text">${q.q}</div>
+    <div class="q-opts">${q.opts.map((o,i)=>`<button class="q-opt ${answered!==undefined&&i===q.ans?'correct':answered===i&&i!==q.ans?'wrong':''}" id="eq-${i}" onclick="examAnswer(${idx},${i})" ${answered!==undefined?'disabled':''}><span class="opt-ltr">${'ABCD'[i]}</span>${o.replace(/^[A-D]\.\s*/,'')}</button>`).join('')}
+    </div>
+    ${answered!==undefined?`<div class="q-expl" style="border-left:3px solid ${answered===q.ans?'var(--jade)':'var(--rose)'};display:block;margin-top:1rem">${answered===q.ans?'✓ Correct! ':'✗ Correct: '+['A','B','C','D'][q.ans]+'. '}${q.expl}</div>`:''}`;
+  S.examIdx=idx;
+}
+function examAnswer(qIdx,chosen){
+  if(S.examAnswered[qIdx]!==undefined) return;
+  S.examAnswered[qIdx]=chosen; if(chosen===S.examQs[qIdx].ans) S.examCorrect++;
+  renderExamQ(qIdx);
+}
+function examNav(dir){
+  const next=S.examIdx+dir;
+  if(next<0||next>S.examQs.length) return;
+  if(next===S.examQs.length) endExam(); else renderExamQ(next);
+}
+function endExam(){
+  clearInterval(S.examTimerInt);
+  const pct=Math.round(S.examCorrect/S.examQs.length*100);
+  const exam=S.examCourse; const apScale=exam?.apScale||{};
+  let apScore='—'; const keys=Object.keys(apScale).map(Number).sort((a,b)=>b-a);
+  for(const k of keys){if(pct>=k){apScore=apScale[k];break;}}
+  const emoji=pct>=80?'🎉':pct>=65?'💪':pct>=50?'📚':'🔁';
+  const label=pct>=80?'Excellent — AP exam ready!':pct>=65?'Good work — keep reviewing':pct>=50?'Keep practicing — you\'re getting there':'Review the material and try again';
+  document.getElementById('examActiveView').style.display='none';
+  document.getElementById('examResultView').style.display='block';
+  document.getElementById('examResultEmoji').textContent=emoji;
+  document.getElementById('examResultScore').textContent=S.examCorrect+'/'+S.examQs.length+' ('+pct+'%)';
+  document.getElementById('examResultLabel').textContent=label;
+  document.getElementById('examAPScore').textContent=Object.keys(apScale).length>0?'Estimated AP Score: '+apScore+' / 5':'';
+  awardXP(30,'Mock exam completed');
+}
+function startExamTimer(secs){
+  S.examSecsLeft=secs; clearInterval(S.examTimerInt);
+  function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+  document.getElementById('examTimer').textContent=fmt(secs);
+  S.examTimerInt=setInterval(()=>{S.examSecsLeft--;document.getElementById('examTimer').textContent=fmt(S.examSecsLeft);if(S.examSecsLeft<=0){clearInterval(S.examTimerInt);toast('⏰ Time\'s up!');endExam();}},1000);
+}
+function showExamSelect(){document.getElementById('examResultView').style.display='none';document.getElementById('examActiveView').style.display='none';document.getElementById('examSelectView').style.display='block';clearInterval(S.examTimerInt);}
+function reviewExam(){renderExamQ(0);document.getElementById('examActiveView').style.display='block';document.getElementById('examResultView').style.display='none';}
+function startMockFromLib(){closeModal('libModal');if(S.currentLibCourse){const ex=MOCK_EXAMS.find(e=>S.currentLibCourse.name.includes(e.name.replace('AP ',''))||e.name.includes(S.currentLibCourse.name.replace('AP ','')));if(ex)startMockExam(ex.id);else{switchPage('exam',null);toast('No mock exam for this course yet — generating custom one...');}}}
+
+// ── CALENDAR EXPORT ──
+function exportCalendar(){
+  const calType=document.getElementById('calSync')?.value||'None';
+  if(calType==='None'){toast('Select a calendar in Schedule → Preferences first');return;}
+  const icsContent=[
+    'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Studium//StudySchedule//EN',
+    'BEGIN:VEVENT','DTSTART:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',
+    'DTEND:'+new Date(Date.now()+5400000).toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',
+    'SUMMARY:AP Chemistry Study Session — Thermodynamics','DESCRIPTION:Studium study block. Focus: Gibbs Free Energy, Entropy, Spontaneity.',
+    'END:VEVENT','END:VCALENDAR'
+  ].join('\r\n');
+  const blob=new Blob([icsContent],{type:'text/calendar'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='studium_schedule.ics'; a.click();
+  toast('📅 .ics file downloaded — open to add to '+calType);
+  awardXP(3,'Calendar exported');
+}
+
+// ── SCHEDULER ──
+function selClass(el){document.querySelectorAll('.class-row').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');}
+
+// ── LIBRARY DATA ──
+const COURSES=[
+  {id:1,level:'ap',name:'AP Calculus AB',desc:'Limits, derivatives, and intro integration. Sourced from College Board CED.',source:'College Board AP Course Description',units:['Limits & Continuity','Derivatives — Definition & Rules','Applications of Derivatives','Riemann Sums & Integration','Fundamental Theorem','Differential Equations','Applications of Integration'],locked:false,hasMock:true},
+  {id:2,level:'ap',name:'AP Calculus BC',desc:'All AB content plus series, parametric, polar. College Board aligned.',source:'College Board AP Course Description',units:['Limits & Continuity','Differentiation','Applications of Derivatives','Integration Techniques','Differential Equations','Parametric & Polar','Sequences & Series','Taylor & Maclaurin Series'],locked:false,hasMock:true},
+  {id:3,level:'ap',name:'AP Statistics',desc:'Data, probability, inference, regression. College Board 9-unit framework.',source:'College Board AP Course Description',units:['Exploring One-Variable Data','Exploring Two-Variable Data','Collecting Data','Probability','Random Variables','Sampling Distributions','Inference for Proportions','Inference for Means','Chi-Square & Regression Inference'],locked:false,hasMock:true},
+  {id:4,level:'ap',name:'AP Chemistry',desc:'All 9 College Board units with lab connections and equation sheets.',source:'College Board AP Course Description + OpenStax Chemistry',units:['Atomic Structure & Properties','Molecular & Ionic Bonding','Intermolecular Forces','Chemical Reactions','Kinetics','Thermodynamics','Equilibrium','Acids, Bases & Buffers','Electrochemistry'],locked:false,hasMock:true},
+  {id:5,level:'ap',name:'AP Biology',desc:'8 units from chemistry of life through ecology. College Board aligned.',source:'College Board AP Course Description + OpenStax Biology',units:['Chemistry of Life','Cell Structure & Function','Cellular Energetics','Cell Communication & Division','Heredity','Gene Expression & Regulation','Natural Selection','Ecology'],locked:false,hasMock:true},
+  {id:6,level:'ap',name:'AP Physics 1',desc:'Algebra-based mechanics, waves, and circuits. 7 Big Ideas.',source:'College Board AP Course Description',units:['Kinematics','Dynamics & Newton\'s Laws','Circular Motion','Energy & Work','Momentum','Simple Harmonic Motion','Mechanical Waves','Electrostatics','DC Circuits'],locked:false,hasMock:true},
+  {id:7,level:'ap',name:'AP Physics 2',desc:'Algebra-based fluids, thermo, optics, modern physics.',source:'College Board AP Course Description',units:['Fluids','Thermodynamics','Electric Force & Field','Electric Circuits','Magnetism','Geometric & Physical Optics','Quantum & Atomic'],locked:true,hasMock:false},
+  {id:8,level:'ap',name:'AP Physics C: Mechanics',desc:'Calculus-based mechanics. Mech curriculum.',source:'College Board AP Course Description',units:['Kinematics','Newton\'s Laws','Work, Energy & Power','Systems of Particles','Rotation','Oscillations','Gravitation'],locked:true,hasMock:false},
+  {id:9,level:'ap',name:'AP Environmental Science',desc:'Earth systems, land use, pollution, and global change.',source:'College Board AP Course Description + EPA Educational Resources',units:['Earth Systems & Resources','The Living World','Land & Water Use','Energy Resources','Environmental Pollution','Atmospheric Pollution','Aquatic & Terrestrial Pollution','Global Change'],locked:false,hasMock:false},
+  {id:10,level:'ap',name:'AP Computer Science A',desc:'Java programming, algorithms, OOP. College Board aligned.',source:'College Board AP Course Description',units:['Primitive Types','Using Objects','Boolean Expressions & If','Iteration','Writing Classes','Arrays','ArrayList','2D Arrays','Inheritance','Recursion'],locked:false,hasMock:true},
+  {id:11,level:'ap',name:'AP Computer Science Principles',desc:'Computing concepts, algorithms, internet, social impact.',source:'College Board AP Course Description',units:['Creative Development','Data','Algorithms & Programming','Computer Systems & Networks','Impact of Computing'],locked:false,hasMock:true},
+  {id:12,level:'ap',name:'AP English Language',desc:'Rhetoric, argumentation, synthesis. 9 College Board units.',source:'College Board AP Course Description',units:['Rhetorical Situation','Claims & Evidence','Reasoning & Organization','Style','Writing the Argument Essay','Rhetorical Analysis Essay','Synthesis Essay','AP Exam MCQ Strategies','Timed Writing Practice'],locked:false,hasMock:true},
+  {id:13,level:'ap',name:'AP English Literature',desc:'Literary analysis, poetry, prose fiction, drama.',source:'College Board AP Course Description',units:['Short Fiction','Poetry — Form & Meaning','Longer Fiction & Novels','Drama','Literary Criticism','Prose Essay Practice','Poetry Essay Practice','Open Essay Practice'],locked:false,hasMock:true},
+  {id:14,level:'ap',name:'AP US History',desc:'9 periods from 1491 to present. SAQ, DBQ, LEQ practice.',source:'College Board AP Course Description',units:['Period 1: 1491–1607','Period 2: 1607–1754','Period 3: 1754–1800','Period 4: 1800–1848','Period 5: 1844–1877','Period 6: 1865–1898','Period 7: 1890–1945','Period 8: 1945–1980','Period 9: 1980–Present'],locked:false,hasMock:true},
+  {id:15,level:'ap',name:'AP World History',desc:'Global history c.1200 CE to present. DBQ and LEQ focus.',source:'College Board AP Course Description',units:['Global Tapestry 1200–1450','Networks of Exchange','Land-Based Empires','Transoceanic Interconnections','Revolutions','Consequences of Industrialization','Global Conflict','Cold War & Decolonization','Globalization'],locked:false,hasMock:false},
+  {id:16,level:'ap',name:'AP European History',desc:'Renaissance through contemporary Europe.',source:'College Board AP Course Description',units:['Renaissance & Exploration','Reformation','Absolutism & Constitutionalism','Scientific Revolution','Enlightenment','French Revolution & Napoleon','Industrialization','19th Century Politics','WWI','WWII','Cold War & Contemporary'],locked:true,hasMock:false},
+  {id:17,level:'ap',name:'AP Human Geography',desc:'Population, culture, politics, economic geography.',source:'College Board AP Course Description',units:['Thinking Geographically','Population & Migration','Cultural Patterns & Processes','Political Geography','Agriculture & Rural Land Use','Cities & Urban Land Use','Industrial & Economic Development'],locked:false,hasMock:false},
+  {id:18,level:'ap',name:'AP Psychology',desc:'All 9 units from biological bases to treatment.',source:'College Board AP Course Description + APA resources',units:['History & Approaches','Biological Bases','Sensation & Perception','States of Consciousness','Learning','Cognition','Motivation, Emotion & Personality','Developmental Psychology','Social Psychology','Psychological Disorders','Treatment'],locked:false,hasMock:true},
+  {id:19,level:'ap',name:'AP Economics (Micro)',desc:'Supply, demand, market structures, factor markets.',source:'College Board AP Course Description + OpenStax Microeconomics',units:['Basic Economic Concepts','Supply & Demand','Production, Cost & Perfect Competition','Imperfect Competition','Factor Markets','Market Failure & Role of Government'],locked:false,hasMock:false},
+  {id:20,level:'ap',name:'AP Economics (Macro)',desc:'National income, monetary policy, international trade.',source:'College Board AP Course Description + OpenStax Macroeconomics',units:['Basic Economic Concepts','Economic Indicators','National Income & Price Determination','Financial Sector','Long-Run Consequences','Open Economy — International Trade'],locked:false,hasMock:false},
+  {id:21,level:'ap',name:'AP Government & Politics',desc:'US political system, civil rights, institutions.',source:'College Board AP Course Description',units:['Foundations of Democracy','Interactions Among Branches','Civil Liberties & Rights','American Political Ideologies','Political Participation'],locked:false,hasMock:false},
+  {id:22,level:'ap',name:'AP Spanish Language',desc:'Presentational, interpersonal, interpretive modes.',source:'College Board AP Course Description',units:['Families & Communities','Science & Technology','Beauty & Aesthetics','Personal & Public Identities','Contemporary Life','Global Challenges'],locked:false,hasMock:false},
+  {id:23,level:'ap',name:'AP Statistics',desc:'Full 9-unit statistics course with inference.',source:'College Board AP Course Description',units:['Exploring Data','Sampling Methods','Probability','Random Variables','Sampling Distributions','Inference for Means','Inference for Proportions','Chi-Square Tests','Regression'],locked:false,hasMock:true},
+  // Honors
+  {id:30,level:'hon',name:'Honors Algebra II',desc:'Functions, polynomials, exponentials, and statistics.',source:'Common Core State Standards + Khan Academy',units:['Functions & Inverses','Polynomial Functions','Rational Functions','Exponential & Logarithmic','Sequences & Series','Trigonometry Intro','Probability & Statistics'],locked:false,hasMock:false},
+  {id:31,level:'hon',name:'Honors Precalculus',desc:'Trig, conic sections, and calculus preview.',source:'Common Core CCSS + Khan Academy',units:['Functions & Transformations','Polynomial & Rational Functions','Exponential & Logarithmic','Trig Functions','Trig Applications & Identities','Conic Sections','Limits Introduction'],locked:false,hasMock:false},
+  {id:32,level:'hon',name:'Honors Geometry',desc:'Proofs, similarity, circles, trig.',source:'Common Core CCSS + Khan Academy',units:['Logic & Proofs','Parallel Lines & Transversals','Triangle Congruence','Similarity & Proportions','Right Triangles & Trig','Quadrilaterals','Circles','Area & Volume','Transformations'],locked:false,hasMock:false},
+  {id:33,level:'hon',name:'Honors Physics',desc:'Mechanics, waves, electricity, magnetism.',source:'CK-12 + OpenStax High School Physics',units:['Kinematics 1D & 2D','Newton\'s Laws','Energy & Momentum','Rotational Motion','Waves & Sound','Electricity','Magnetism','Optics'],locked:false,hasMock:false},
+  {id:34,level:'hon',name:'Honors Chemistry',desc:'Atomic theory through equilibrium.',source:'OpenStax Chemistry + CK-12',units:['Atomic Theory','Periodic Table','Chemical Bonding','Nomenclature','Reactions & Balancing','Stoichiometry','Gas Laws','Solutions','Acids, Bases & Equilibrium'],locked:false,hasMock:false},
+  {id:35,level:'hon',name:'Honors Biology',desc:'Cell biology, genetics, ecology with lab prep.',source:'OpenStax Biology + CK-12',units:['Biochemistry','Cell Structure & Function','Cellular Respiration & Photosynthesis','DNA & Protein Synthesis','Genetics & Heredity','Evolution','Classification','Human Body Systems','Ecology'],locked:false,hasMock:false},
+  {id:36,level:'hon',name:'Honors US History',desc:'American history with primary source analysis.',source:'Library of Congress Primary Sources + Khan Academy',units:['Colonial America','Revolution & New Nation','Antebellum Period','Civil War','Reconstruction','Gilded Age','Progressive Era','WWI & Great Depression','WWII','Cold War','Civil Rights & Contemporary'],locked:false,hasMock:false},
+  // Standard
+  {id:40,level:'std',name:'Algebra I',desc:'Variables, equations, functions, and intro stats.',source:'Common Core CCSS + Khan Academy',units:['Expressions & Variables','Equations & Inequalities','Functions','Linear Functions & Graphs','Systems of Equations','Polynomials','Quadratic Functions','Statistics & Probability'],locked:false,hasMock:false},
+  {id:41,level:'std',name:'Algebra II',desc:'Functions, quadratics, exponentials, logarithms.',source:'Common Core CCSS + Khan Academy',units:['Functions & Inverses','Quadratic Functions','Polynomial Functions','Exponential Functions','Logarithms','Rational Functions','Statistics'],locked:false,hasMock:false},
+  {id:42,level:'std',name:'Geometry',desc:'Reasoning, proofs, shapes, and measurement.',source:'Common Core CCSS + Khan Academy',units:['Points, Lines & Planes','Angles & Parallel Lines','Triangle Congruence','Quadrilaterals','Similarity','Right Triangles & Trig','Circles','Area & Volume'],locked:false,hasMock:false},
+  {id:43,level:'std',name:'Precalculus',desc:'Functions, trig, and mathematical modeling.',source:'Common Core CCSS + Khan Academy',units:['Functions & Graphs','Polynomial & Rational','Exponential & Log','Trig Functions','Trig Identities','Vectors','Conic Sections'],locked:false,hasMock:false},
+  {id:44,level:'std',name:'Biology',desc:'Core life science — cells, genetics, evolution, ecology.',source:'OpenStax Biology + CK-12 + NGSS',units:['Chemistry of Life','Cell Biology','Photosynthesis & Respiration','Cell Division','Genetics','DNA & Protein Synthesis','Evolution','Ecology'],locked:false,hasMock:false},
+  {id:45,level:'std',name:'Chemistry',desc:'Atoms, bonding, reactions, and stoichiometry.',source:'OpenStax Chemistry + CK-12 + NGSS',units:['Atomic Theory','Periodic Table','Bonding','Naming Compounds','Chemical Reactions','Stoichiometry','Gas Laws','Solutions','Acids & Bases'],locked:false,hasMock:false},
+  {id:46,level:'std',name:'Physics',desc:'Motion, forces, energy, waves, and electricity.',source:'OpenStax Physics + CK-12 + NGSS',units:['Measurement & Vectors','Kinematics','Newton\'s Laws','Energy & Power','Momentum','Waves & Sound','Light & Optics','Electricity'],locked:false,hasMock:false},
+  {id:47,level:'std',name:'Earth Science',desc:'Geology, weather, astronomy, environmental science.',source:'NGSS + CK-12',units:['Minerals & Rocks','Plate Tectonics','Weathering & Erosion','Atmosphere & Weather','Water Cycle','Oceans','Astronomy','Environmental Science'],locked:false,hasMock:false},
+  {id:48,level:'std',name:'English 9',desc:'Literary analysis, narrative writing, grammar.',source:'Common Core ELA Standards',units:['Short Story Analysis','Poetry','Drama','The Novel','Narrative Writing','Argumentative Essays','Grammar & Mechanics'],locked:false,hasMock:false},
+  {id:49,level:'std',name:'US History',desc:'Colonial America through the present.',source:'Stanford History Education Group + Khan Academy',units:['Colonial Era','Revolution','New Nation','Civil War Era','Industrialization','WWI & Depression','WWII','Cold War','Civil Rights','Contemporary'],locked:false,hasMock:false},
+  {id:50,level:'std',name:'World History',desc:'Ancient civilizations through the modern world.',source:'Khan Academy + World History Encyclopedia',units:['Ancient Civilizations','Classical Empires','Medieval World','Age of Exploration','Revolutions','Industrialization','WWI & WWII','Cold War','Globalization'],locked:false,hasMock:false},
+  {id:51,level:'std',name:'Spanish I',desc:'Foundations of Spanish language and culture.',source:'ACTFL Standards + College Board',units:['Greetings & Basics','Numbers & Colors','Family Vocabulary','School & Activities','Present Tense','Describing People','Food & Meals','Daily Routine'],locked:false,hasMock:false},
+  {id:52,level:'std',name:'SAT Prep',desc:'Comprehensive SAT Math, Reading, and Writing.',source:'College Board Official SAT Practice',units:['Math: Algebra','Math: Problem Solving','Math: Advanced Math','Math: Geometry & Trig','Reading: Literary Fiction','Reading: Informational','Writing: Grammar','Writing: Expression'],locked:false,hasMock:true},
+  {id:53,level:'std',name:'ACT Prep',desc:'Full ACT English, Math, Reading, Science.',source:'ACT Official Practice Tests',units:['English: Grammar & Usage','English: Rhetorical Skills','Math: Pre-Algebra & Algebra','Math: Geometry','Math: Trig & Pre-Calc','Reading: Strategies','Science: Data Interpretation'],locked:false,hasMock:false},
+  // College
+  {id:60,level:'col',name:'Calculus I (College)',desc:'Limits, derivatives, and integration. MIT OCW 18.01.',source:'MIT OpenCourseWare 18.01SC + OpenStax Calculus Vol.1',units:['Limits & Continuity','The Derivative','Differentiation Rules','Applications of Derivatives','Definite Integral','FTC','Integration Techniques'],locked:false,hasMock:false},
+  {id:61,level:'col',name:'Calculus II (College)',desc:'Integration techniques, series, multivariable preview.',source:'MIT OpenCourseWare 18.01 + OpenStax Calculus Vol.2',units:['Integration Techniques','Applications of Integration','Sequences & Series','Power Series & Taylor','Parametric & Polar','Introduction to Multivariable'],locked:false,hasMock:false},
+  {id:62,level:'col',name:'General Chemistry I',desc:'Atomic structure through stoichiometry. University level.',source:'MIT OCW 5.111 + OpenStax Chemistry 2e',units:['Atomic Structure','Periodic Properties','Chemical Bonding','Molecular Geometry','Stoichiometry','Thermochemistry','Gas Laws','Liquids & Solids'],locked:false,hasMock:false},
+  {id:63,level:'col',name:'Introductory Biology',desc:'Cell biology through evolution. University level.',source:'MIT OCW 7.012 + OpenStax Biology 3e',units:['Chemistry of Life','Cell Structure','Cellular Metabolism','DNA & Gene Expression','Cell Division & Genetics','Evolutionary Biology','Diversity of Life','Ecology'],locked:false,hasMock:false},
+  {id:64,level:'col',name:'Introductory Physics I',desc:'Mechanics, thermodynamics, waves. Calculus-based.',source:'MIT OCW 8.01 + OpenStax University Physics Vol.1',units:['Kinematics in 1D & 2D','Newton\'s Laws','Work & Energy','Momentum','Rotational Motion','Oscillations','Waves','Thermodynamics'],locked:false,hasMock:false},
+  {id:65,level:'col',name:'Introduction to Psychology',desc:'Survey of psychology. Yale PSYC 110 level.',source:'Yale OpenCourseWare PSYC 110 + OpenStax Psychology 3e',units:['History & Methods','Neuroscience','Sensation & Perception','Development','Memory','Thinking & Language','Emotion & Motivation','Social Psychology','Disorders & Treatment'],locked:false,hasMock:false},
+  {id:66,level:'col',name:'Principles of Economics',desc:'Micro and macro fundamentals. University intro level.',source:'MIT OCW 14.01 + OpenStax Principles of Economics 2e',units:['Supply & Demand','Elasticity','Consumer Theory','Production & Costs','Perfect Competition','Monopoly','GDP & Growth','Unemployment','Inflation','Monetary & Fiscal Policy'],locked:false,hasMock:false},
+  {id:67,level:'col',name:'CS50: Intro to Computer Science',desc:'Harvard CS50 — the world\'s most popular CS course.',source:'Harvard CS50 (cs50.harvard.edu) — openly licensed',units:['Scratch & C Basics','Arrays & Algorithms','Memory & Pointers','Data Structures','Python','SQL & Databases','Web: HTML, CSS, JS','Flask & Web Apps'],locked:false,hasMock:false},
+  {id:68,level:'col',name:'Intro to Statistics (College)',desc:'Probability, distributions, inference. University level.',source:'Stanford OpenEdX StatLearning + OpenStax Introductory Statistics',units:['Descriptive Statistics','Probability','Discrete Distributions','Normal Distribution','Sampling','Confidence Intervals','Hypothesis Testing','Regression'],locked:false,hasMock:false},
+  {id:69,level:'col',name:'Human Anatomy & Physiology',desc:'Body systems for pre-health students.',source:'OpenStax Anatomy & Physiology 2e',units:['Organization of the Body','Cell Biology','Tissues','Integumentary System','Skeletal System','Muscular System','Nervous System','Endocrine System','Cardiovascular','Respiratory','Digestive','Urinary & Reproductive'],locked:false,hasMock:false},
+  {id:70,level:'col',name:'Intro to Political Science',desc:'Political systems, theory, international relations.',source:'Yale PLSC 118 + OpenStax American Government',units:['Nature of Politics','Political Philosophy','Comparative Government','American Political System','International Relations','Political Economy','Political Culture'],locked:false,hasMock:false},
+  {id:71,level:'col',name:'Principles of Finance',desc:'Time value, valuation, risk, portfolios.',source:'MIT OCW 15.401 + Yale Financial Markets (Shiller)',units:['Time Value of Money','Discounted Cash Flow','Bonds & Yield','Stock Valuation','Risk & Return','Portfolio Theory','CAPM','Capital Budgeting','Financial Statements'],locked:false,hasMock:false},
+  {id:72,level:'col',name:'Intro to Sociology',desc:'Social structures, institutions, and culture.',source:'OpenStax Sociology 3e',units:['Sociological Perspective','Culture','Socialization','Social Structure','Social Stratification','Race & Ethnicity','Gender & Sexuality','Social Institutions','Social Change'],locked:false,hasMock:false},
+];
+
+let currentLibFilter='all', currentLibSearch='';
+function renderLib(){
+  const grid=document.getElementById('libGrid'); if(!grid) return;
+  const lvl={ap:'AP Course',hon:'Honors Course',std:'Standard Course',col:'College Course'};
+  const lc={ap:'lv-ap',hon:'lv-hon',std:'lv-std',col:'lv-col'};
+  const shown=COURSES.filter(c=>(currentLibFilter==='all'||c.level===currentLibFilter)&&(currentLibSearch===''||c.name.toLowerCase().includes(currentLibSearch.toLowerCase())||c.desc.toLowerCase().includes(currentLibSearch.toLowerCase())));
+  grid.innerHTML=shown.length===0?'<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--t4)">No courses found — try a different search</div>':shown.map(c=>`<div class="lib-card ${c.locked?'locked':''}" onclick="${c.locked?'showPaywall()':'openLibModal('+c.id+')'}"><div class="lib-lv"><span class="${lc[c.level]}">${lvl[c.level]}</span><div style="display:flex;gap:.3rem;align-items:center">${c.hasMock?'<span class="mock-badge">📋 Mock</span>':''} ${c.locked?'<span style="opacity:.5">🔒</span>':''}</div></div><h3>${c.name}</h3><div class="lib-desc">${c.desc}</div><div style="font-size:.65rem;color:var(--t4);margin-bottom:.5rem">Source: ${c.source}</div><div class="uchips">${c.units.slice(0,4).map(u=>'<span class="uchip">'+u+'</span>').join('')}${c.units.length>4?'<span class="uchip">+'+(c.units.length-4)+' more</span>':''}</div></div>`).join('');
+}
+function filterLib(f,btn){currentLibFilter=f;document.querySelectorAll('.filt-btn').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');renderLib();}
+function searchLib(q){currentLibSearch=q;renderLib();}
+function openLibModal(id){
+  const c=COURSES.find(x=>x.id===id); if(!c) return; S.currentLibCourse=c;
+  const lvl={ap:'AP Course',hon:'Honors Course',std:'Standard Course',col:'College Course'};
+  const lc={ap:'var(--rose2)',hon:'var(--ice)',std:'var(--jade2)',col:'var(--gold2)'};
+  document.getElementById('libModalLevel').textContent=lvl[c.level]; document.getElementById('libModalLevel').style.color=lc[c.level];
+  document.getElementById('libModalTitle').textContent=c.name;
+  document.getElementById('libModalDesc').textContent=c.desc;
+  document.getElementById('libModalSource').innerHTML='📚 Source: <strong style="color:var(--t2)">'+c.source+'</strong>';
+  const half=Math.ceil(c.units.length/2);
+  document.getElementById('libModalUnits').innerHTML=c.units.map((u,i)=>`<div class="unit-row ${i>=half&&!S.isPro?'locked':''}" onclick="${i>=half&&!S.isPro?'showPaywall()':'openLibUnit(\''+c.name.replace(/'/g,"\\'")+'\'\''+u.replace(/'/g,"\\'")+'\')'}"style="${i>=half&&!S.isPro?'opacity:.5':''}"><span class="u-name">${i>=half&&!S.isPro?'🔒 ':''}Unit ${i+1}: ${u}</span><span class="u-meta">${i>=half&&!S.isPro?'Pro':'→ Study'}</span></div>`).join('');
+  openModal('libModal');
+}
+function openLibUnit(course,unit){closeModal('libModal');switchPage('study',document.querySelectorAll('.nav-tab')[2]);switchStudy('lesson',null);document.querySelectorAll('.tbtn').forEach((b,i)=>{b.classList.remove('on');if(i===1)b.classList.add('on');});document.getElementById('lTopic').value=course+' — '+unit;genLesson();awardXP(5,'Opened library unit');}
+function startLibStudy(){if(!S.currentLibCourse)return;openLibUnit(S.currentLibCourse.name,S.currentLibCourse.units[0]);}
+
+// ── GRADES ──
+const GRADES_DATA=[
+  {name:'AP Chemistry',letter:'B+',lc:'var(--sky)',items:[{n:'Unit 5 Exam',t:'Exam',w:40,s:82,u:90},{n:'Lab Report #3',t:'Lab',w:15,s:95,u:18},{n:'Unit 4 Quiz',t:'Quiz',w:20,s:74,u:65},{n:'Problem Set 5',t:'HW',w:10,s:88,u:14}],alert:{type:'warn',msg:'⚠ Your quiz average is dragging your grade. Focus on kinetics before the next exam.'}},
+  {name:'AP Spanish Language',letter:'C+',lc:'var(--gold2)',items:[{n:'Speaking Exam',t:'Exam',w:35,s:68,u:95},{n:'Composition #2',t:'Essay',w:20,s:75,u:60},{n:'Vocab Quiz',t:'Quiz',w:15,s:80,u:38}],alert:{type:'warn',msg:'⚠ AP Spanish is your most urgent class. Speaking exam weighs 35% — a 10pt improvement could raise to B−.'}},
+  {name:'AP Calculus BC',letter:'A−',lc:'var(--jade2)',items:[{n:'Related Rates HW',t:'HW',w:10,s:92,u:12},{n:'Unit 5 Test',t:'Test',w:35,s:89,u:28},{n:'Integration Quiz',t:'Quiz',w:20,s:94,u:8}],alert:{type:'good',msg:'✓ Strong grade. Keep regular practice before the next quiz in 5 days.'}},
+  {name:'AP English Language',letter:'A',lc:'var(--jade2)',items:[{n:'Rhetorical Analysis',t:'Essay',w:30,s:96,u:8},{n:'Synthesis Essay',t:'Essay',w:30,s:91,u:12},{n:'Vocab Quiz',t:'Quiz',w:15,s:88,u:18}],alert:{type:'good',msg:'✓ Excellent work. Keep up the essay practice.'}},
+  {name:'Honors US History',letter:'B',lc:'var(--azure)',items:[{n:'Chapter 22 Notes',t:'HW',w:10,s:80,u:42},{n:'Unit 5 Test',t:'Test',w:40,s:78,u:72},{n:'Primary Source Essay',t:'Essay',w:20,s:85,u:30}],alert:{type:'info',msg:'ℹ Unit 5 test is 40% weighted. An 80+ on the next test could push you to B+.'}},
+];
+function renderGrades(){
+  const grid=document.getElementById('gradesGrid'); if(!grid) return;
+  const UC=u=>u>70?'ub-h':u>40?'ub-m':'ub-l'; const SC=s=>s>=90?'var(--jade2)':s>=75?'var(--gold2)':'var(--rose2)';
+  grid.innerHTML=GRADES_DATA.map(cls=>`<div class="gcls-card"><div class="gcls-head"><div class="gcls-name">${cls.name}</div><div class="gcls-letter" style="color:${cls.lc}">${cls.letter}</div></div><table class="gtbl"><thead><tr><th>Assignment</th><th>Type</th><th>Weight</th><th>Score</th><th>Urgency</th></tr></thead><tbody>${cls.items.map(it=>`<tr><td>${it.n}</td><td style="font-size:.73rem;color:var(--t4)">${it.t}</td><td>${it.w}%</td><td style="color:${SC(it.s)}">${it.s}/100</td><td><div class="urg-rail"><div class="urg-bar ${UC(it.u)}" style="width:${it.u}%"></div></div></td></tr>`).join('')}</tbody></table><div class="alert-box ${cls.alert.type==='warn'?'ab-warn':cls.alert.type==='good'?'ab-good':'ab-info'}">${cls.alert.msg}</div><button class="btn" style="margin-top:.75rem;font-size:.78rem" onclick="toast('Grade entry coming soon!')">+ Add grade</button></div>`).join('');
+}
+
+// ── DASHBOARD ──
+function initDashboard(){
+  const now=new Date();
+  const hour=now.getHours();
+  const greet=hour<12?'Good morning':hour<17?'Good afternoon':'Good evening';
+  const name=S.currentUser?.firstName||'there';
+  const gEl=document.getElementById('dashGreet'); if(gEl) gEl.textContent=(hour<12?'Good morning':hour<17?'Good afternoon':'Good evening')+', '+name+' 👋';
+  const dEl=document.getElementById('dashDate'); if(dEl) dEl.textContent=now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  // Streak row
+  const days=['Su','Mo','Tu','We','Th','Fr','Sa']; const todayIdx=now.getDay();
+  const sr=document.getElementById('streakRow'); if(sr) sr.innerHTML=days.map((d,i)=>`<div class="streak-day ${i===todayIdx?'today':i<todayIdx?'done':'miss'}">${d}</div>`).join('');
+}
+
+// ── PAYWALL INTEGRATION GUIDE ──
+// HOW TO CONNECT REVENUECAT:
+// 1. Create account at app.revenuecat.com (free)
+// 2. Create project "Studium"
+// 3. Create Entitlement: id = "pro"
+// 4. Create Products in App Store Connect / Google Play Console:
+//    - studium_pro_monthly ($9.99/mo)
+//    - studium_pro_annual ($59.99/yr)
+// 5. Create Packages in RevenueCat: link to your products
+// 6. Replace RC_KEY at the top of this file with your Web API key
+// 7. Add this script tag to your HTML head:
+//    <script src="https://cdn.revenuecat.com/purchases-js/latest/purchases.js"></script>
+// 8. For Stripe (alternative): stripe.com/docs/billing/subscriptions/build-subscriptions
+
+// ── SEED DEMO USER ──
+function seedDemoUser(){
+  const users=getStoredUsers();
+  const demo={id:'demo_001',firstName:'Alex',lastName:'Johnson',email:'alex@studium.app',password:hashPw('demo1234'),grade:'11th Grade (Junior)',xp:3240,isPro:false,createdAt:Date.now(),verified:true};
+  if(!users.find(u=>u.email===demo.email)){users.push(demo);localStorage.setItem('studium_users',JSON.stringify(users));}
+}
+
+// ── INIT ──
+function initApp(){
+  initDashboard(); initPodWave(); renderLib(); renderGrades(); renderExamGrid(); updateXP(); updateProUI(); initRevenueCat(); seedDemoUser();
+}
+</script>
+</body>
+</html>
